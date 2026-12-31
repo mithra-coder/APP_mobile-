@@ -8,6 +8,7 @@ import 'package:marabu_bridge/data/heritage_catalog.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/chat_message.dart';
+import 'package:marabu_bridge/models/feedback_review.dart';
 import 'package:marabu_bridge/models/learner_profile.dart';
 import 'package:marabu_bridge/models/learning_session.dart';
 import 'package:marabu_bridge/models/mentorship_request.dart';
@@ -554,5 +555,24 @@ void main() {
     expect(decoded.first.dateLabel, '02 Jan 2027');
     expect(decoded.first.timeSlot, '11:00 AM');
     expect(decoded.first.status, 'Requested');
+  });
+
+  test('FeedbackReview JSON list round-trip', () {
+    final rev = FeedbackReview(
+      id: 'rev-1',
+      targetType: 'Artisan',
+      targetName: 'Kala Devi',
+      rating: 5,
+      comment: 'Patient and clear explanation of korvai weaving.',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final encoded = FeedbackReview.encodeList([rev]);
+    final decoded = FeedbackReview.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.targetName, 'Kala Devi');
+    expect(decoded.first.rating, 5);
+    expect(decoded.first.targetType, 'Artisan');
   });
 }

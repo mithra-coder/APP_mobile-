@@ -4,6 +4,7 @@ import '../models/skill_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'feedback_screen.dart';
 import 'mentorship_request_screen.dart';
 import 'session_booking_screen.dart';
 
@@ -360,6 +361,24 @@ class SkillDetailScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.event_available_outlined),
                 label: const Text('Book Learning Session'),
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: TextButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => FeedbackScreen(
+                        initialTargetType: 'Artisan',
+                        initialTargetName: artisan.name,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.star_outline),
+                label: Text('Rate & Review ${artisan.name}'),
               ),
             ),
           ],

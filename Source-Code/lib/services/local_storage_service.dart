@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
 import '../models/chat_message.dart';
+import '../models/feedback_review.dart';
 import '../models/learner_profile.dart';
 import '../models/learning_session.dart';
 import '../models/mentorship_request.dart';
@@ -142,6 +143,20 @@ class LocalStorageService {
     await prefs.setString(
       AppConstants.storageKeyLearningSessions,
       LearningSession.encodeList(sessions),
+    );
+  }
+
+  Future<List<FeedbackReview>> loadFeedbackReviews() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyFeedbackReviews);
+    return FeedbackReview.decodeList(raw);
+  }
+
+  Future<void> saveFeedbackReviews(List<FeedbackReview> reviews) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyFeedbackReviews,
+      FeedbackReview.encodeList(reviews),
     );
   }
 }

@@ -7,6 +7,7 @@ import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'feedback_screen.dart';
 import 'hands_on_activities_screen.dart';
 import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
@@ -415,6 +416,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.event_available_outlined, color: colors.secondary),
               title: const Text('Book Learning Session'),
               subtitle: const Text('Pick available dates & preferred time slots'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const FeedbackScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.star_outline, color: colors.secondary),
+              title: const Text('Ratings & Feedback'),
+              subtitle: const Text('Review artisans, sessions & experiences'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
