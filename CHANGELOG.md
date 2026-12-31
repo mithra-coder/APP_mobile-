@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b78c99] - 2026-12-31 13:01:50 IST
+
+- **Progression**: `c53f9b4` --> `f713c3c` --> `0b78c99`
+- **Old Commit Hash**: `c53f9b4` (changelog commit: `f713c3c`)
+- **New Commit Hash**: `0b78c99`
+- **Timestamp (IST)**: `2026-12-31 13:01:50 IST`
+- **Commit Message**: `feat(search): add category, location, and skill name filtering`
+
+### Progression Summary
+Enhanced SkillBrowsingScreen with a filter bottom sheet supporting category, location, and skill name filtering.
+Added active filter badge count, removable filter chips, live result counter, and one-tap reset.
+Kept keyword search across skill names, categories, artisans, locations, and bios.
+Added a widget test for multi-filter selection; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 0b78c99 for the Prompt 11 search and filtering upgrade.
+
+---
+
 ## [c53f9b4] - 2026-12-31 12:51:06 IST
 
 - **Progression**: `7d25735` --> `54e51fa` --> `c53f9b4`
