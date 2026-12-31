@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [465f59b] - 2026-12-31 13:22:56 IST
+
+- **Progression**: `3d8deb8` --> `4699bfa` --> `465f59b`
+- **Old Commit Hash**: `3d8deb8` (changelog commit: `4699bfa`)
+- **New Commit Hash**: `465f59b`
+- **Timestamp (IST)**: `2026-12-31 13:22:56 IST`
+- **Commit Message**: `feat(library): add heritage library for techniques, history, and preservation`
+
+### Progression Summary
+Added LibraryEntry model and curated offline content in heritage_library_data.dart covering Techniques, Cultural Background, History, and Preservation.
+Created HeritageLibraryScreen with search and section filter chips, plus LibraryEntryDetailScreen for reading full articles.
+Wired Heritage Library into both ExploreScreen and LearnerDashboardScreen.
+Added a widget test verifying section filtering; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 465f59b for the Prompt 21 heritage library.
+
+---
+
 ## [3d8deb8] - 2026-12-31 13:19:30 IST
 
 - **Progression**: `1413c05` --> `5a2889d` --> `3d8deb8`
