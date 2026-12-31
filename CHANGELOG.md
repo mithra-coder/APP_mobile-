@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a56589f] - 2026-12-31 13:28:13 IST
+
+- **Progression**: `e998c72` --> `d5b65df` --> `a56589f`
+- **Old Commit Hash**: `e998c72` (changelog commit: `d5b65df`)
+- **New Commit Hash**: `a56589f`
+- **Timestamp (IST)**: `2026-12-31 13:28:13 IST`
+- **Commit Message**: `feat(db): add unified offline AppDatabase facade for all app collections`
+
+### Progression Summary
+Added AppDatabase facade in lib/services/app_database.dart unifying offline storage for users, artisan/learner profiles, skill categories, mentorship requests, lessons, sessions, reviews, messages, and notifications.
+Documented the swappable adapter design so LocalStorageService can be replaced with SQLite/Drift or Firestore without changing callers.
+Passwords remain excluded from persistent plain-text storage.
+Added a unit test verifying getCollectionCounts(); flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit a56589f for the Prompt 23 database layer.
+
+---
+
 ## [e998c72] - 2026-12-31 13:25:25 IST
 
 - **Progression**: `465f59b` --> `2e56f00` --> `e998c72`
