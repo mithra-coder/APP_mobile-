@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/data/heritage_catalog.dart';
+import 'package:marabu_bridge/data/skill_categories_data.dart';
 import 'package:marabu_bridge/models/app_notification.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
