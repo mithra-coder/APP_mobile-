@@ -6,6 +6,7 @@ import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
+import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 
 void main() {
@@ -115,5 +116,33 @@ void main() {
     expect(registered!.email, 'meera@example.com');
     expect(registered!.phone, '9876543210');
     expect(registered!.role, UserRole.artisan);
+  });
+
+  testWidgets('LoginScreen validates inputs, toggles password, and signs in',
+      (tester) async {
+    String? signedInEmail;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LoginScreen(
+          onLoggedIn: (email) => signedInEmail = email,
+          onRegistered: (_) {},
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Sign In').last);
+    await tester.pump();
+    expect(find.text('Please enter a valid email address'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Show password'));
+    await tester.pump();
+    expect(find.byTooltip('Hide password'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'user@example.com');
+    await tester.enterText(find.byType(TextFormField).at(1), 'secret123');
+    await tester.tap(find.text('Sign In').last);
+    await tester.pumpAndSettle();
+
+    expect(signedInEmail, 'user@example.com');
   });
 }

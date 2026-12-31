@@ -36,6 +36,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   String _selectedCategory = 'All';
   List<BridgeItem> _savedItems = const [];
   UserProfile? _userProfile;
+  bool _isLoggedIn = false;
   late bool _showSplash;
 
   @override
@@ -49,6 +50,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
     final savedTheme = await widget.storageService.loadThemeModeName();
     final savedItems = await widget.storageService.loadSavedItems();
     final userProfile = await widget.storageService.loadUserProfile();
+    final isLoggedIn = await widget.storageService.loadIsLoggedIn();
     if (!mounted) {
       return;
     }
@@ -59,16 +61,43 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       }
       _savedItems = savedItems;
       _userProfile = userProfile;
+      _isLoggedIn = isLoggedIn;
     });
   }
 
   Future<void> _handleRegistered(UserProfile profile) async {
-    setState(() => _userProfile = profile);
+    setState(() {
+      _userProfile = profile;
+      _isLoggedIn = true;
+    });
     await widget.storageService.saveUserProfile(profile);
+    await widget.storageService.saveIsLoggedIn(true);
     _messengerKey.currentState?.showSnackBar(
       SnackBar(
         content: Text('Welcome, ${profile.name} (${profile.role.label})!'),
         duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  Future<void> _handleLoggedIn(String email) async {
+    setState(() => _isLoggedIn = true);
+    await widget.storageService.saveIsLoggedIn(true);
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text('Signed in as $email'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  Future<void> _handleLogout() async {
+    setState(() => _isLoggedIn = false);
+    await widget.storageService.saveIsLoggedIn(false);
+    _messengerKey.currentState?.showSnackBar(
+      const SnackBar(
+        content: Text('You have been logged out'),
+        duration: Duration(seconds: 2),
       ),
     );
   }
@@ -150,7 +179,10 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
         themeMode: _themeMode,
         onThemeModeChanged: _updateThemeMode,
         userProfile: _userProfile,
+        isLoggedIn: _isLoggedIn,
+        onLoggedIn: _handleLoggedIn,
         onRegistered: _handleRegistered,
+        onLogout: _handleLogout,
       ),
     ];
 

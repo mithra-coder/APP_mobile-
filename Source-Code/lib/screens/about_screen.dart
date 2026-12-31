@@ -5,6 +5,7 @@ import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'login_screen.dart';
 import 'register_screen.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -13,12 +14,18 @@ class AboutScreen extends StatelessWidget {
     required this.themeMode,
     required this.onThemeModeChanged,
     required this.onRegistered,
+    required this.isLoggedIn,
+    required this.onLoggedIn,
+    required this.onLogout,
     this.userProfile,
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeModeChanged;
   final ValueChanged<UserProfile> onRegistered;
+  final bool isLoggedIn;
+  final ValueChanged<String> onLoggedIn;
+  final VoidCallback onLogout;
   final UserProfile? userProfile;
 
   @override
@@ -48,16 +55,19 @@ class AboutScreen extends StatelessWidget {
           ),
           const TempleBorderDivider(verticalPadding: 18),
           HeritageCard(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => RegisterScreen(
-                    initialProfile: userProfile,
-                    onRegistered: onRegistered,
-                  ),
-                ),
-              );
-            },
+            onTap: isLoggedIn
+                ? null
+                : () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LoginScreen(
+                          initialEmail: userProfile?.email ?? '',
+                          onLoggedIn: onLoggedIn,
+                          onRegistered: onRegistered,
+                        ),
+                      ),
+                    );
+                  },
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
@@ -68,9 +78,7 @@ class AboutScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Icon(
-                    userProfile == null
-                        ? Icons.person_add_outlined
-                        : Icons.badge_outlined,
+                    isLoggedIn ? Icons.badge_outlined : Icons.login,
                     color: colors.primary,
                   ),
                 ),
@@ -80,24 +88,62 @@ class AboutScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        userProfile == null
-                            ? 'Register Account'
-                            : userProfile!.name,
+                        isLoggedIn
+                            ? (userProfile?.name ?? 'Signed In')
+                            : 'Sign In',
                         style: theme.textTheme.titleMedium,
                       ),
                       Text(
-                        userProfile == null
-                            ? 'Join as an Artisan or Learner'
-                            : '${userProfile!.role.label} · ${userProfile!.email}',
+                        isLoggedIn
+                            ? '${userProfile?.role.label ?? 'Member'} · ${userProfile?.email ?? 'Active session'}'
+                            : 'Access your MarabuBridge account',
                         style: theme.textTheme.bodyMedium,
                       ),
                     ],
                   ),
                 ),
-                Icon(Icons.arrow_forward, color: colors.onSurfaceVariant),
+                if (isLoggedIn)
+                  TextButton.icon(
+                    onPressed: onLogout,
+                    icon: const Icon(Icons.logout, size: 18),
+                    label: const Text('Log out'),
+                  )
+                else
+                  Icon(Icons.arrow_forward, color: colors.onSurfaceVariant),
               ],
             ),
           ),
+          if (!isLoggedIn) ...[
+            const SizedBox(height: 10),
+            HeritageCard(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => RegisterScreen(
+                      initialProfile: userProfile,
+                      onRegistered: onRegistered,
+                    ),
+                  ),
+                );
+              },
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  Icon(Icons.person_add_outlined, color: colors.tertiary),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      userProfile == null
+                          ? 'New here? Register as Artisan or Learner'
+                          : 'Update registration details',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                  Icon(Icons.arrow_forward, color: colors.onSurfaceVariant),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           HeritageCard(
             padding: const EdgeInsets.all(16),

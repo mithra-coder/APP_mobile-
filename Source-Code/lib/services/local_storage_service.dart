@@ -44,4 +44,14 @@ class LocalStorageService {
       profile.encode(),
     );
   }
+
+  Future<bool> loadIsLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(AppConstants.storageKeyIsLoggedIn) ?? false;
+  }
+
+  Future<void> saveIsLoggedIn(bool isLoggedIn) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(AppConstants.storageKeyIsLoggedIn, isLoggedIn);
+  }
 }
