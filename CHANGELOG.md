@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3d8deb8] - 2026-12-31 13:19:30 IST
+
+- **Progression**: `1413c05` --> `5a2889d` --> `3d8deb8`
+- **Old Commit Hash**: `1413c05` (changelog commit: `5a2889d`)
+- **New Commit Hash**: `3d8deb8`
+- **Timestamp (IST)**: `2026-12-31 13:19:30 IST`
+- **Commit Message**: `feat(feedback): add ratings and feedback for artisans and sessions`
+
+### Progression Summary
+Added FeedbackReview model and offline SharedPreferences persistence (loadFeedbackReviews/saveFeedbackReviews).
+Created FeedbackScreen supporting reviews for Artisan, Mentorship Session, and Learning Experience with 1-5 star ratings, comments, and submitted reviews list.
+Wired FeedbackScreen into both SkillDetailScreen and LearnerDashboardScreen.
+Added a FeedbackReview JSON round-trip unit test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 3d8deb8 for the Prompt 20 ratings and feedback feature.
+
+---
+
 ## [1413c05] - 2026-12-31 13:17:49 IST
 
 - **Progression**: `3e622a8` --> `9c2fff3` --> `1413c05`
