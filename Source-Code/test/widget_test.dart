@@ -13,6 +13,7 @@ import 'package:marabu_bridge/models/skill_lesson.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
+import 'package:marabu_bridge/screens/hands_on_activities_screen.dart';
 import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
@@ -480,5 +481,19 @@ void main() {
     expect(decoded.first.title, 'Wheel Throwing Basics');
     expect(decoded.first.category, 'Pottery');
     expect(decoded.first.videoUrl, 'https://youtube.com/watch?v=demo');
+  });
+
+  testWidgets('HandsOnActivitiesScreen opens step-by-step guidance',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: HandsOnActivitiesScreen()),
+    );
+
+    expect(find.text('Hand-Pinch a Terracotta Diya'), findsOneWidget);
+    await tester.tap(find.text('Hand-Pinch a Terracotta Diya'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Required Materials'), findsOneWidget);
+    expect(find.text('Step-by-Step Guidance'), findsOneWidget);
   });
 }

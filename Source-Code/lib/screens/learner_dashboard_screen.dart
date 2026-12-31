@@ -7,6 +7,7 @@ import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'hands_on_activities_screen.dart';
 import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
@@ -336,6 +337,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.menu_book_outlined, color: colors.primary),
               title: const Text('Traditional Skill Lessons'),
               subtitle: const Text('Watch guides & lessons uploaded by artisans'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const HandsOnActivitiesScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.handyman_outlined, color: colors.tertiary),
+              title: const Text('Hands-On Activities'),
+              subtitle: const Text('Materials checklist & step-by-step guides'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
