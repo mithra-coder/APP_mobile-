@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2167dcd] - 2026-12-31 12:28:53 IST
+
+- **Progression**: `72a5190` --> `f9eebd9` --> `2167dcd`
+- **Old Commit Hash**: `72a5190` (changelog commit: `f9eebd9`)
+- **New Commit Hash**: `2167dcd`
+- **Timestamp (IST)**: `2026-12-31 12:28:53 IST`
+- **Commit Message**: `feat(auth): add registration screen with role selection`
+
+### Progression Summary
+Added UserProfile model with UserRole (Artisan or Learner) and offline SharedPreferences persistence (passwords are never stored).
+Created RegisterScreen with validation for full name, email, phone number, password (with visibility toggle), and role selection cards.
+Wired RegisterScreen and registered profile display into AboutScreen and MarabuBridgeApp.
+Added a RegisterScreen widget test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 2167dcd for the Prompt 4 registration screen.
+
+---
+
 ## [72a5190] - 2026-12-31 12:26:20 IST
 
 - **Progression**: `b785d64` --> `72a5190`
