@@ -1,0 +1,257 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../data/heritage_catalog.dart';
+import '../models/bridge_item.dart';
+import '../models/user_profile.dart';
+import '../theme/app_theme.dart';
+import '../widgets/heritage_card.dart';
+import '../widgets/kolam_pattern.dart';
+
+/// Dedicated dashboard for registered Learners with profile details,
+/// learning progress, navigation menu, and theme shortcuts.
+class LearnerDashboardScreen extends StatelessWidget {
+  const LearnerDashboardScreen({
+    super.key,
+    required this.profile,
+    required this.savedCount,
+    required this.featuredItem,
+    required this.isFeaturedSaved,
+    required this.onExplore,
+    required this.onSelectCategory,
+    required this.onOpenSaved,
+    required this.onOpenAccount,
+    required this.onToggleSave,
+    required this.onLogout,
+  });
+
+  final UserProfile profile;
+  final int savedCount;
+  final BridgeItem featuredItem;
+  final bool isFeaturedSaved;
+  final VoidCallback onExplore;
+  final ValueChanged<String> onSelectCategory;
+  final VoidCallback onOpenSaved;
+  final VoidCallback onOpenAccount;
+  final ValueChanged<BridgeItem> onToggleSave;
+  final VoidCallback onLogout;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+        children: [
+          Row(
+            children: [
+              const MandalaBadge(size: 46),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Learner Hub', style: theme.textTheme.headlineMedium),
+                    Text(
+                      'Welcome back, ${profile.name}',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colors.tertiary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Log out',
+                onPressed: onLogout,
+                icon: Icon(Icons.logout, color: colors.primary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    colors.tertiary,
+                    AppTheme.terracotta,
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+              child: KolamBackdrop(
+                patternColor: const Color(0xFFFFE7C2),
+                opacity: 0.14,
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF3D6).withValues(alpha: 0.24),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Text(
+                          'LEARNER PROFILE',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: const Color(0xFFFFF3D6),
+                            letterSpacing: 0.9,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        profile.name,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          color: const Color(0xFFFFFAF2),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        profile.email,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFFF7EADA),
+                        ),
+                      ),
+                      Text(
+                        profile.phone,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: const Color(0xFFF7EADA),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: HeritageCard(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${HeritageCatalog.items.length}',
+                        style: theme.textTheme.headlineSmall,
+                      ),
+                      Text('Skills Available', style: theme.textTheme.bodyMedium),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: HeritageCard(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('$savedCount', style: theme.textTheme.headlineSmall),
+                      Text('Saved Stories', style: theme.textTheme.bodyMedium),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const TempleBorderDivider(verticalPadding: 18),
+          Text('Continue Learning', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 10),
+          HeritageCard(
+            borderColor: colors.secondary.withValues(alpha: 0.55),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      featuredItem.category.toUpperCase(),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: colors.primary,
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      tooltip: isFeaturedSaved ? 'Remove bookmark' : 'Save story',
+                      onPressed: () => onToggleSave(featuredItem),
+                      icon: Icon(
+                        isFeaturedSaved ? Icons.bookmark : Icons.bookmark_outline,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                Text(featuredItem.title, style: theme.textTheme.titleLarge),
+                const SizedBox(height: 6),
+                Text(featuredItem.summary, style: theme.textTheme.bodyMedium),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text('Learner Menu', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: HeritageCatalog.categories.map((category) {
+              return ActionChip(
+                label: Text(category),
+                onPressed: () => onSelectCategory(category),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          HeritageCard(
+            onTap: onExplore,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.explore_outlined, color: colors.tertiary),
+              title: const Text('Explore All Skills'),
+              subtitle: const Text('Filter traditions, crafts, and festivals'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: onOpenSaved,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.bookmark_outline, color: colors.primary),
+              title: const Text('My Saved Collection'),
+              subtitle: Text('$savedCount saved offline items'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: onOpenAccount,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: const ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.settings_outlined),
+              title: Text('Account & Appearance'),
+              subtitle: Text('Switch theme mode or manage session'),
+              trailing: Icon(Icons.arrow_forward),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

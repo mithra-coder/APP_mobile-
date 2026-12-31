@@ -6,8 +6,10 @@ import 'models/bridge_item.dart';
 import 'models/user_profile.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
+import 'screens/artisan_dashboard_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/learner_dashboard_screen.dart';
 import 'screens/saved_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/local_storage_service.dart';
@@ -153,8 +155,33 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
     final savedIds = _savedItems.map((item) => item.id).toSet();
     final featuredItem = HeritageCatalog.items.first;
 
-    final destinations = <Widget>[
-      HomeScreen(
+    final Widget homeDestination;
+    if (_isLoggedIn && _userProfile != null) {
+      if (_userProfile!.role == UserRole.artisan) {
+        homeDestination = ArtisanDashboardScreen(
+          profile: _userProfile!,
+          savedCount: _savedItems.length,
+          onExplore: () => _openCategory('All'),
+          onOpenSaved: () => _selectTab(AppTab.saved),
+          onOpenAccount: () => _selectTab(AppTab.about),
+          onLogout: _handleLogout,
+        );
+      } else {
+        homeDestination = LearnerDashboardScreen(
+          profile: _userProfile!,
+          savedCount: _savedItems.length,
+          featuredItem: featuredItem,
+          isFeaturedSaved: savedIds.contains(featuredItem.id),
+          onExplore: () => _openCategory('All'),
+          onSelectCategory: _openCategory,
+          onOpenSaved: () => _selectTab(AppTab.saved),
+          onOpenAccount: () => _selectTab(AppTab.about),
+          onToggleSave: _toggleSave,
+          onLogout: _handleLogout,
+        );
+      }
+    } else {
+      homeDestination = HomeScreen(
         savedCount: _savedItems.length,
         featuredItem: featuredItem,
         isFeaturedSaved: savedIds.contains(featuredItem.id),
@@ -162,7 +189,11 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
         onSelectCategory: _openCategory,
         onOpenSaved: () => _selectTab(AppTab.saved),
         onToggleSave: _toggleSave,
-      ),
+      );
+    }
+
+    final destinations = <Widget>[
+      homeDestination,
       ExploreScreen(
         selectedCategory: _selectedCategory,
         savedIds: savedIds,

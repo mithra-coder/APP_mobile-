@@ -4,8 +4,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
+import 'package:marabu_bridge/data/heritage_catalog.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
+import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
+import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 
@@ -144,5 +147,71 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(signedInEmail, 'user@example.com');
+  });
+
+  testWidgets('ArtisanDashboardScreen renders profile details and menu',
+      (tester) async {
+    final profile = UserProfile(
+      name: 'Kala Devi',
+      email: 'kala@example.com',
+      phone: '9876543210',
+      role: UserRole.artisan,
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ArtisanDashboardScreen(
+            profile: profile,
+            savedCount: 2,
+            onExplore: () {},
+            onOpenSaved: () {},
+            onOpenAccount: () {},
+            onLogout: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Artisan Studio'), findsOneWidget);
+    expect(find.text('ARTISAN PROFILE'), findsOneWidget);
+    expect(find.text('Kala Devi'), findsOneWidget);
+    expect(find.text('Share a Traditional Skill'), findsOneWidget);
+    expect(find.text('Manage Workshops'), findsOneWidget);
+  });
+
+  testWidgets('LearnerDashboardScreen renders profile details and menu',
+      (tester) async {
+    final profile = UserProfile(
+      name: 'Arun Kumar',
+      email: 'arun@example.com',
+      phone: '9123456789',
+      role: UserRole.learner,
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: LearnerDashboardScreen(
+            profile: profile,
+            savedCount: 1,
+            featuredItem: HeritageCatalog.items.first,
+            isFeaturedSaved: false,
+            onExplore: () {},
+            onSelectCategory: (_) {},
+            onOpenSaved: () {},
+            onOpenAccount: () {},
+            onToggleSave: (_) {},
+            onLogout: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Learner Hub'), findsOneWidget);
+    expect(find.text('LEARNER PROFILE'), findsOneWidget);
+    expect(find.text('Arun Kumar'), findsOneWidget);
+    expect(find.text('Continue Learning'), findsOneWidget);
+    expect(find.text('Explore All Skills'), findsOneWidget);
   });
 }
