@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28ff3a6] - 2026-12-31 13:05:09 IST
+
+- **Progression**: `031038b` --> `6bd8776` --> `28ff3a6`
+- **Old Commit Hash**: `031038b` (changelog commit: `6bd8776`)
+- **New Commit Hash**: `28ff3a6`
+- **Timestamp (IST)**: `2026-12-31 13:05:09 IST`
+- **Commit Message**: `feat(mentorship): allow learners to send mentorship requests to artisans`
+
+### Progression Summary
+Added MentorshipRequest model and offline SharedPreferences persistence (loadMentorshipRequests/saveMentorshipRequests).
+Created MentorshipRequestScreen with artisan summary card, validated preferred skill and learning interests fields, and SnackBar confirmation.
+Wired a 'Request Mentorship from <Artisan>' button into SkillDetailScreen.
+Added a JSON round-trip unit test for MentorshipRequest; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 28ff3a6 for the Prompt 13 mentorship request feature.
+
+---
+
 ## [031038b] - 2026-12-31 13:02:53 IST
 
 - **Progression**: `0b78c99` --> `a3501dd` --> `031038b`
