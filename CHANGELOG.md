@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9cd0f36] - 2026-12-31 12:32:12 IST
+
+- **Progression**: `2167dcd` --> `3ae7db4` --> `9cd0f36`
+- **Old Commit Hash**: `2167dcd` (changelog commit: `3ae7db4`)
+- **New Commit Hash**: `9cd0f36`
+- **Timestamp (IST)**: `2026-12-31 12:32:12 IST`
+- **Commit Message**: `feat(auth): add login screen with validation, visibility toggle, and logout`
+
+### Progression Summary
+Added offline login state persistence (loadIsLoggedIn/saveIsLoggedIn) in LocalStorageService and AppConstants.
+Created LoginScreen with email and password fields, form validation, password visibility toggle, and link to RegisterScreen.
+Wired Sign In and Log out functionality into AboutScreen and MarabuBridgeApp with SnackBar feedback.
+Added a LoginScreen widget test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 9cd0f36 for the Prompt 5 login screen.
+
+---
+
 ## [2167dcd] - 2026-12-31 12:28:53 IST
 
 - **Progression**: `72a5190` --> `f9eebd9` --> `2167dcd`
