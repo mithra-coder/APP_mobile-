@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7d25735] - 2026-12-31 12:47:54 IST
+
+- **Progression**: `18cca4c` --> `d1a3d7d` --> `7d25735`
+- **Old Commit Hash**: `18cca4c` (changelog commit: `d1a3d7d`)
+- **New Commit Hash**: `7d25735`
+- **Timestamp (IST)**: `2026-12-31 12:47:54 IST`
+- **Commit Message**: `feat(skills): add skill categories and artisan details directory`
+
+### Progression Summary
+Added SkillCategory and SkillArtisan models with offline data in skill_categories_data.dart.
+Included Pottery, Weaving, Wood Carving, Traditional Painting, and Embroidery categories with two detailed artisan profiles each.
+Created SkillCategoriesScreen and SkillCategoryDetailScreen to browse categories and inspect artisan experience, location, language, and bios.
+Wired a shortcut card into ExploreScreen and added a widget test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 7d25735 for the Prompt 9 skill categories directory.
+
+---
+
 ## [18cca4c] - 2026-12-31 12:45:10 IST
 
 - **Progression**: `39dd815` --> `b0fe164` --> `18cca4c`
