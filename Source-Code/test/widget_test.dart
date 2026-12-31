@@ -5,9 +5,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/data/heritage_catalog.dart';
+import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
+import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
 import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
@@ -213,5 +215,62 @@ void main() {
     expect(find.text('Arun Kumar'), findsOneWidget);
     expect(find.text('Continue Learning'), findsOneWidget);
     expect(find.text('Explore All Skills'), findsOneWidget);
+  });
+
+  test('ArtisanProfile JSON round-trip', () {
+    final profile = ArtisanProfile(
+      photoSource: 'preset:weaver',
+      traditionalSkill: 'Kanchipuram Silk Weaving',
+      experienceYears: 14,
+      location: 'Kanchipuram, Tamil Nadu',
+      language: 'Tamil',
+      bio: 'Third-generation weaver specializing in traditional temple borders.',
+      updatedAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final decoded = ArtisanProfile.decode(profile.encode());
+    expect(decoded, isNotNull);
+    expect(decoded!.traditionalSkill, profile.traditionalSkill);
+    expect(decoded.experienceYears, 14);
+    expect(decoded.location, 'Kanchipuram, Tamil Nadu');
+    expect(decoded.language, 'Tamil');
+    expect(decoded.photoSource, 'preset:weaver');
+  });
+
+  testWidgets('ArtisanProfileScreen validates and saves artisan details',
+      (tester) async {
+    ArtisanProfile? saved;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ArtisanProfileScreen(
+          onSaved: (profile) => saved = profile,
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Weaver'));
+    await tester.pump();
+
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'Tanjore Painting',
+    );
+    await tester.enterText(find.byType(TextFormField).at(2), '10');
+    await tester.enterText(find.byType(TextFormField).at(3), 'Thanjavur');
+    await tester.enterText(find.byType(TextFormField).at(4), 'Tamil, English');
+    await tester.enterText(
+      find.byType(TextFormField).at(5),
+      'Creating classical Tanjore paintings with natural pigments.',
+    );
+
+    await tester.tap(find.text('Save Artisan Profile'));
+    await tester.pumpAndSettle();
+
+    expect(saved, isNotNull);
+    expect(saved!.traditionalSkill, 'Tanjore Painting');
+    expect(saved!.experienceYears, 10);
+    expect(saved!.location, 'Thanjavur');
+    expect(saved!.language, 'Tamil, English');
+    expect(saved!.photoSource, 'preset:weaver');
   });
 }

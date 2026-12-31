@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/artisan_profile.dart';
 import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'artisan_profile_screen.dart';
 
 /// Dedicated dashboard for registered Artisans with profile details,
 /// quick metrics, navigation menu, and craft-sharing features.
@@ -16,6 +18,8 @@ class ArtisanDashboardScreen extends StatelessWidget {
     required this.onOpenSaved,
     required this.onOpenAccount,
     required this.onLogout,
+    this.artisanProfile,
+    this.onArtisanProfileSaved,
   });
 
   final UserProfile profile;
@@ -24,6 +28,8 @@ class ArtisanDashboardScreen extends StatelessWidget {
   final VoidCallback onOpenSaved;
   final VoidCallback onOpenAccount;
   final VoidCallback onLogout;
+  final ArtisanProfile? artisanProfile;
+  final ValueChanged<ArtisanProfile>? onArtisanProfileSaved;
 
   void _showFeatureNotice(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -175,7 +181,67 @@ class ArtisanDashboardScreen extends StatelessWidget {
             ],
           ),
           const TempleBorderDivider(verticalPadding: 18),
+          if (artisanProfile != null) ...[
+            HeritageCard(
+              borderColor: colors.secondary.withValues(alpha: 0.55),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text('Craft Bio', style: theme.textTheme.titleMedium),
+                      const Spacer(),
+                      Text(
+                        '${artisanProfile!.experienceYears} yrs',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: colors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${artisanProfile!.traditionalSkill} · ${artisanProfile!.location} · ${artisanProfile!.language}',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(artisanProfile!.bio, style: theme.textTheme.bodyMedium),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
           Text('Artisan Menu', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ArtisanProfileScreen(
+                    initialProfile: artisanProfile,
+                    onSaved: onArtisanProfileSaved ?? (_) {},
+                  ),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.badge_outlined, color: colors.primary),
+              title: Text(
+                artisanProfile == null
+                    ? 'Create Artisan Profile'
+                    : 'Edit Artisan Profile',
+              ),
+              subtitle: const Text(
+                'Photo, skill, experience, location, language & bio',
+              ),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
           const SizedBox(height: 10),
           HeritageCard(
             onTap: () => _showFeatureNotice(

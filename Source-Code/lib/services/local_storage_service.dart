@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_constants.dart';
+import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
 import '../models/user_profile.dart';
 
@@ -53,5 +54,19 @@ class LocalStorageService {
   Future<void> saveIsLoggedIn(bool isLoggedIn) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(AppConstants.storageKeyIsLoggedIn, isLoggedIn);
+  }
+
+  Future<ArtisanProfile?> loadArtisanProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyArtisanProfile);
+    return ArtisanProfile.decode(raw);
+  }
+
+  Future<void> saveArtisanProfile(ArtisanProfile profile) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyArtisanProfile,
+      profile.encode(),
+    );
   }
 }

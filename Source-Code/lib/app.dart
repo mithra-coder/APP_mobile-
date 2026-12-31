@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
 import 'data/heritage_catalog.dart';
+import 'models/artisan_profile.dart';
 import 'models/bridge_item.dart';
 import 'models/user_profile.dart';
 import 'routes/app_routes.dart';
@@ -38,6 +39,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   String _selectedCategory = 'All';
   List<BridgeItem> _savedItems = const [];
   UserProfile? _userProfile;
+  ArtisanProfile? _artisanProfile;
   bool _isLoggedIn = false;
   late bool _showSplash;
 
@@ -52,6 +54,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
     final savedTheme = await widget.storageService.loadThemeModeName();
     final savedItems = await widget.storageService.loadSavedItems();
     final userProfile = await widget.storageService.loadUserProfile();
+    final artisanProfile = await widget.storageService.loadArtisanProfile();
     final isLoggedIn = await widget.storageService.loadIsLoggedIn();
     if (!mounted) {
       return;
@@ -63,8 +66,20 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       }
       _savedItems = savedItems;
       _userProfile = userProfile;
+      _artisanProfile = artisanProfile;
       _isLoggedIn = isLoggedIn;
     });
+  }
+
+  Future<void> _handleArtisanProfileSaved(ArtisanProfile profile) async {
+    setState(() => _artisanProfile = profile);
+    await widget.storageService.saveArtisanProfile(profile);
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text('Saved artisan profile: ${profile.traditionalSkill}'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   Future<void> _handleRegistered(UserProfile profile) async {
@@ -160,10 +175,12 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       if (_userProfile!.role == UserRole.artisan) {
         homeDestination = ArtisanDashboardScreen(
           profile: _userProfile!,
+          artisanProfile: _artisanProfile,
           savedCount: _savedItems.length,
           onExplore: () => _openCategory('All'),
           onOpenSaved: () => _selectTab(AppTab.saved),
           onOpenAccount: () => _selectTab(AppTab.about),
+          onArtisanProfileSaved: _handleArtisanProfileSaved,
           onLogout: _handleLogout,
         );
       } else {
