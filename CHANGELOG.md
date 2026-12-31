@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e998c72] - 2026-12-31 13:25:25 IST
+
+- **Progression**: `465f59b` --> `2e56f00` --> `e998c72`
+- **Old Commit Hash**: `465f59b` (changelog commit: `2e56f00`)
+- **New Commit Hash**: `e998c72`
+- **Timestamp (IST)**: `2026-12-31 13:25:25 IST`
+- **Commit Message**: `feat(notifications): add in-app notifications for key app events`
+
+### Progression Summary
+Added AppNotification model and offline SharedPreferences persistence (loadNotifications/saveNotifications/pushNotification).
+Created NotificationsScreen with filter chips (Mentorship Request, Request Approval, New Lesson, Session Update, Message), unread indicators, and Mark all read.
+Triggered notifications from mentorship requests/approvals, lesson uploads, session bookings, and messages; wired bell icons into both dashboards.
+Added an AppNotification unit test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit e998c72 for the Prompt 22 in-app notifications.
+
+---
+
 ## [465f59b] - 2026-12-31 13:22:56 IST
 
 - **Progression**: `3d8deb8` --> `4699bfa` --> `465f59b`
