@@ -1,6 +1,7 @@
 abstract final class AppConstants {
   static const String appName = 'MarabuBridge';
-  static const String appTagline = 'Connecting heritage with everyday life';
+  static const String appTagline =
+      'Connecting Generations Through Traditional skills';
   static const String packageId = 'com.example.marabu_bridge';
   static const String appVersion = '1.0.0';
 

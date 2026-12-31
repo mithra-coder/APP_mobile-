@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:marabu_bridge/app.dart';
+import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 
 void main() {
@@ -9,9 +10,24 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('MarabuBridge heritage shell renders navigation and greeting',
+  testWidgets('Splash screen shows logo, name, and tagline then opens app',
       (tester) async {
     await tester.pumpWidget(const MarabuBridgeApp());
+    await tester.pump();
+
+    expect(find.text(AppConstants.appName), findsOneWidget);
+    expect(find.text(AppConstants.appTagline), findsOneWidget);
+
+    await tester.tap(find.text(AppConstants.appName));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Vanakkam · Namaste'), findsOneWidget);
+    expect(find.text('Browse by Theme'), findsOneWidget);
+  });
+
+  testWidgets('MarabuBridge heritage shell renders navigation and greeting',
+      (tester) async {
+    await tester.pumpWidget(const MarabuBridgeApp(showSplash: false));
     await tester.pumpAndSettle();
 
     expect(find.text('MarabuBridge'), findsWidgets);
@@ -25,7 +41,7 @@ void main() {
 
   testWidgets('Exploring, filtering, and bookmarking updates Saved tab',
       (tester) async {
-    await tester.pumpWidget(const MarabuBridgeApp());
+    await tester.pumpWidget(const MarabuBridgeApp(showSplash: false));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Explore'));

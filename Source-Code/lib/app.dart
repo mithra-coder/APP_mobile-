@@ -8,6 +8,7 @@ import 'screens/about_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/saved_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/local_storage_service.dart';
 import 'theme/app_theme.dart';
 
@@ -15,9 +16,11 @@ class MarabuBridgeApp extends StatefulWidget {
   const MarabuBridgeApp({
     super.key,
     this.storageService = const LocalStorageService(),
+    this.showSplash = true,
   });
 
   final LocalStorageService storageService;
+  final bool showSplash;
 
   @override
   State<MarabuBridgeApp> createState() => _MarabuBridgeAppState();
@@ -31,10 +34,12 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   int _selectedIndex = AppTab.home.index;
   String _selectedCategory = 'All';
   List<BridgeItem> _savedItems = const [];
+  late bool _showSplash;
 
   @override
   void initState() {
     super.initState();
+    _showSplash = widget.showSplash;
     _loadInitialState();
   }
 
@@ -139,38 +144,43 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(
-          index: _selectedIndex,
-          children: destinations,
-        ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home',
+      home: _showSplash
+          ? SplashScreen(
+              onFinished: () => setState(() => _showSplash = false),
+            )
+          : Scaffold(
+              body: IndexedStack(
+                index: _selectedIndex,
+                children: destinations,
+              ),
+              bottomNavigationBar: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: (index) =>
+                    setState(() => _selectedIndex = index),
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.explore_outlined),
+                    selectedIcon: Icon(Icons.explore),
+                    label: 'Explore',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.bookmark_outline),
+                    selectedIcon: Icon(Icons.bookmark),
+                    label: 'Saved',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.info_outline),
+                    selectedIcon: Icon(Icons.info),
+                    label: 'About',
+                  ),
+                ],
+              ),
             ),
-            NavigationDestination(
-              icon: Icon(Icons.explore_outlined),
-              selectedIcon: Icon(Icons.explore),
-              label: 'Explore',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.bookmark_outline),
-              selectedIcon: Icon(Icons.bookmark),
-              label: 'Saved',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.info_outline),
-              selectedIcon: Icon(Icons.info),
-              label: 'About',
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
