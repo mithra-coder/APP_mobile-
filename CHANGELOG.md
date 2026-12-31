@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [39dd815] - 2026-12-31 12:38:26 IST
+
+- **Progression**: `a770326` --> `01e44d9` --> `39dd815`
+- **Old Commit Hash**: `a770326` (changelog commit: `01e44d9`)
+- **New Commit Hash**: `39dd815`
+- **Timestamp (IST)**: `2026-12-31 12:38:26 IST`
+- **Commit Message**: `feat(artisan): add artisan profile creation and editing screen`
+
+### Progression Summary
+Added ArtisanProfile model and offline SharedPreferences persistence (loadArtisanProfile/saveArtisanProfile).
+Created ArtisanProfileScreen with photo emblem selector or optional photo URL, traditional skill, experience years, location, language, and short biography.
+Wired profile display and Create/Edit Artisan Profile navigation into ArtisanDashboardScreen and MarabuBridgeApp.
+Added unit and widget tests for ArtisanProfile and ArtisanProfileScreen; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 39dd815 for the Prompt 7 artisan profile feature.
+
+---
+
 ## [a770326] - 2026-12-31 12:35:34 IST
 
 - **Progression**: `9cd0f36` --> `f473e60` --> `a770326`
