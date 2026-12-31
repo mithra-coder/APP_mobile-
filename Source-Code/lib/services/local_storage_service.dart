@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/app_constants.dart';
 import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
+import '../models/learner_profile.dart';
 import '../models/user_profile.dart';
 
 class LocalStorageService {
@@ -66,6 +67,20 @@ class LocalStorageService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       AppConstants.storageKeyArtisanProfile,
+      profile.encode(),
+    );
+  }
+
+  Future<LearnerProfile?> loadLearnerProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyLearnerProfile);
+    return LearnerProfile.decode(raw);
+  }
+
+  Future<void> saveLearnerProfile(LearnerProfile profile) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyLearnerProfile,
       profile.encode(),
     );
   }

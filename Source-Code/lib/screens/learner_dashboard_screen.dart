@@ -2,10 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/heritage_catalog.dart';
 import '../models/bridge_item.dart';
+import '../models/learner_profile.dart';
 import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'learner_profile_screen.dart';
 
 /// Dedicated dashboard for registered Learners with profile details,
 /// learning progress, navigation menu, and theme shortcuts.
@@ -22,6 +24,8 @@ class LearnerDashboardScreen extends StatelessWidget {
     required this.onOpenAccount,
     required this.onToggleSave,
     required this.onLogout,
+    this.learnerProfile,
+    this.onLearnerProfileSaved,
   });
 
   final UserProfile profile;
@@ -34,6 +38,8 @@ class LearnerDashboardScreen extends StatelessWidget {
   final VoidCallback onOpenAccount;
   final ValueChanged<BridgeItem> onToggleSave;
   final VoidCallback onLogout;
+  final LearnerProfile? learnerProfile;
+  final ValueChanged<LearnerProfile>? onLearnerProfileSaved;
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +174,41 @@ class LearnerDashboardScreen extends StatelessWidget {
             ],
           ),
           const TempleBorderDivider(verticalPadding: 18),
+          if (learnerProfile != null) ...[
+            HeritageCard(
+              borderColor: colors.tertiary.withValues(alpha: 0.5),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Learning Profile', style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${learnerProfile!.location} · ${learnerProfile!.preferredLanguage}',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    learnerProfile!.learningGoals,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  if (learnerProfile!.preferredSkills.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: learnerProfile!.preferredSkills
+                          .map((skill) => Chip(label: Text(skill)))
+                          .toList(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
           Text('Continue Learning', style: theme.textTheme.titleLarge),
           const SizedBox(height: 10),
           HeritageCard(
@@ -214,7 +255,33 @@ class LearnerDashboardScreen extends StatelessWidget {
               );
             }).toList(),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LearnerProfileScreen(
+                    initialProfile: learnerProfile,
+                    defaultName: profile.name,
+                    onSaved: onLearnerProfileSaved ?? (_) {},
+                  ),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.badge_outlined, color: colors.tertiary),
+              title: Text(
+                learnerProfile == null
+                    ? 'Create Learner Profile'
+                    : 'Edit Learner Profile',
+              ),
+              subtitle: const Text('Interests, preferred skills & learning goals'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
           HeritageCard(
             onTap: onExplore,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

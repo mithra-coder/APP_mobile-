@@ -7,10 +7,12 @@ import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/data/heritage_catalog.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
+import 'package:marabu_bridge/models/learner_profile.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
 import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
+import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 
@@ -272,5 +274,56 @@ void main() {
     expect(saved!.location, 'Thanjavur');
     expect(saved!.language, 'Tamil, English');
     expect(saved!.photoSource, 'preset:weaver');
+  });
+
+  test('LearnerProfile JSON round-trip', () {
+    final profile = LearnerProfile(
+      fullName: 'Priya Nair',
+      location: 'Coimbatore',
+      preferredLanguage: 'Tamil',
+      interests: const ['Crafts', 'Festivals'],
+      preferredSkills: const ['Kolam & Rangoli', 'Handloom Weaving'],
+      learningGoals: 'Learn traditional morning kolam patterns and weaving basics.',
+      updatedAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final decoded = LearnerProfile.decode(profile.encode());
+    expect(decoded, isNotNull);
+    expect(decoded!.fullName, 'Priya Nair');
+    expect(decoded.interests, ['Crafts', 'Festivals']);
+    expect(decoded.preferredSkills, ['Kolam & Rangoli', 'Handloom Weaving']);
+  });
+
+  testWidgets('LearnerProfileScreen validates and saves learner details',
+      (tester) async {
+    LearnerProfile? saved;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LearnerProfileScreen(
+          onSaved: (profile) => saved = profile,
+        ),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'Priya Nair');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Coimbatore');
+    await tester.enterText(find.byType(TextFormField).at(2), 'Tamil');
+
+    await tester.tap(find.text('Crafts'));
+    await tester.tap(find.text('Kolam & Rangoli'));
+    await tester.pump();
+
+    await tester.enterText(
+      find.byType(TextFormField).at(3),
+      'Master traditional kolam designs and folk craft basics.',
+    );
+
+    await tester.tap(find.text('Save Learner Profile'));
+    await tester.pumpAndSettle();
+
+    expect(saved, isNotNull);
+    expect(saved!.fullName, 'Priya Nair');
+    expect(saved!.interests, contains('Crafts'));
+    expect(saved!.preferredSkills, contains('Kolam & Rangoli'));
   });
 }

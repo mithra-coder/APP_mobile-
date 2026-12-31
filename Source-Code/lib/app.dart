@@ -4,6 +4,7 @@ import 'core/app_constants.dart';
 import 'data/heritage_catalog.dart';
 import 'models/artisan_profile.dart';
 import 'models/bridge_item.dart';
+import 'models/learner_profile.dart';
 import 'models/user_profile.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
@@ -40,6 +41,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   List<BridgeItem> _savedItems = const [];
   UserProfile? _userProfile;
   ArtisanProfile? _artisanProfile;
+  LearnerProfile? _learnerProfile;
   bool _isLoggedIn = false;
   late bool _showSplash;
 
@@ -55,6 +57,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
     final savedItems = await widget.storageService.loadSavedItems();
     final userProfile = await widget.storageService.loadUserProfile();
     final artisanProfile = await widget.storageService.loadArtisanProfile();
+    final learnerProfile = await widget.storageService.loadLearnerProfile();
     final isLoggedIn = await widget.storageService.loadIsLoggedIn();
     if (!mounted) {
       return;
@@ -67,8 +70,20 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       _savedItems = savedItems;
       _userProfile = userProfile;
       _artisanProfile = artisanProfile;
+      _learnerProfile = learnerProfile;
       _isLoggedIn = isLoggedIn;
     });
+  }
+
+  Future<void> _handleLearnerProfileSaved(LearnerProfile profile) async {
+    setState(() => _learnerProfile = profile);
+    await widget.storageService.saveLearnerProfile(profile);
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text('Saved learner profile for ${profile.fullName}'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   Future<void> _handleArtisanProfileSaved(ArtisanProfile profile) async {
@@ -186,6 +201,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       } else {
         homeDestination = LearnerDashboardScreen(
           profile: _userProfile!,
+          learnerProfile: _learnerProfile,
           savedCount: _savedItems.length,
           featuredItem: featuredItem,
           isFeaturedSaved: savedIds.contains(featuredItem.id),
@@ -194,6 +210,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
           onOpenSaved: () => _selectTab(AppTab.saved),
           onOpenAccount: () => _selectTab(AppTab.about),
           onToggleSave: _toggleSave,
+          onLearnerProfileSaved: _handleLearnerProfileSaved,
           onLogout: _handleLogout,
         );
       }

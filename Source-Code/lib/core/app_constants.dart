@@ -12,4 +12,6 @@ abstract final class AppConstants {
   static const String storageKeyIsLoggedIn = 'marabu_bridge.is_logged_in';
   static const String storageKeyArtisanProfile =
       'marabu_bridge.artisan_profile';
+  static const String storageKeyLearnerProfile =
+      'marabu_bridge.learner_profile';
 }
