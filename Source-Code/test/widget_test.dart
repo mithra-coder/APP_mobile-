@@ -17,6 +17,7 @@ import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
 import 'package:marabu_bridge/screens/hands_on_activities_screen.dart';
+import 'package:marabu_bridge/screens/heritage_library_screen.dart';
 import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
@@ -574,5 +575,23 @@ void main() {
     expect(decoded.first.targetName, 'Kala Devi');
     expect(decoded.first.rating, 5);
     expect(decoded.first.targetType, 'Artisan');
+  });
+
+  testWidgets('HeritageLibraryScreen filters by section and opens article',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: HeritageLibraryScreen()),
+    );
+
+    expect(find.text('The Korvai Interlocking Loom Technique'), findsOneWidget);
+
+    await tester.tap(find.text('Preservation'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Documenting Endangered Oral Craft Knowledge'),
+      findsOneWidget,
+    );
+    expect(find.text('The Korvai Interlocking Loom Technique'), findsNothing);
   });
 }

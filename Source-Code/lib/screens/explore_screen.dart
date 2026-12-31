@@ -4,6 +4,7 @@ import '../data/heritage_catalog.dart';
 import '../models/bridge_item.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/heritage_card.dart';
+import 'heritage_library_screen.dart';
 import 'skill_browsing_screen.dart';
 import 'skill_categories_screen.dart';
 
@@ -153,6 +154,35 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Expanded(
                     child: Text(
                       'Browse Traditional Skills Gallery',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.arrow_forward, color: colors.onSurfaceVariant, size: 18),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: HeritageCard(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const HeritageLibraryScreen(),
+                  ),
+                );
+              },
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                children: [
+                  Icon(Icons.library_books_outlined, color: colors.secondary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Heritage Knowledge Library',
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: colors.onSurface,
                       ),

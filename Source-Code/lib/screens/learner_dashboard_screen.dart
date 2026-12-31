@@ -9,6 +9,7 @@ import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'feedback_screen.dart';
 import 'hands_on_activities_screen.dart';
+import 'heritage_library_screen.dart';
 import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
@@ -434,6 +435,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.star_outline, color: colors.secondary),
               title: const Text('Ratings & Feedback'),
               subtitle: const Text('Review artisans, sessions & experiences'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const HeritageLibraryScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.library_books_outlined, color: colors.primary),
+              title: const Text('Heritage Library'),
+              subtitle: const Text('Techniques, history & preservation articles'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
