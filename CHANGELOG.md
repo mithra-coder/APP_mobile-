@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [72a5190] - 2026-12-31 12:26:20 IST
+
+- **Progression**: `b785d64` --> `72a5190`
+- **Old Commit Hash**: `b785d64`
+- **New Commit Hash**: `72a5190`
+- **Timestamp (IST)**: `2026-12-31 12:26:20 IST`
+- **Commit Message**: `feat(ui): add MarabuBridge splash screen with logo and tagline`
+
+### Progression Summary
+Updated AppConstants.appTagline to 'Connecting Generations Through Traditional skills'.
+Added SplashScreen with the MarabuBridge lotus-mandala logo, app name, Kolam backdrop, zari divider, and animated fade/scale entrance.
+Wired SplashScreen into MarabuBridgeApp with automatic timer transition and tap-to-continue.
+Updated widget tests to cover the splash screen transition; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 72a5190 for the Prompt 3 splash screen.
+
+---
+
 ## [1f9611e] - 2026-12-31 12:07:10 IST
 
 - **Progression**: `8fe13db` --> `61abc04` --> `1f9611e`
