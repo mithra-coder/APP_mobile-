@@ -11,6 +11,7 @@ import 'hands_on_activities_screen.dart';
 import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
+import 'progress_tracker_screen.dart';
 import 'skill_browsing_screen.dart';
 
 /// Dedicated dashboard for registered Learners with profile details,
@@ -355,6 +356,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.handyman_outlined, color: colors.tertiary),
               title: const Text('Hands-On Activities'),
               subtitle: const Text('Materials checklist & step-by-step guides'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ProgressTrackerScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.trending_up_outlined, color: colors.tertiary),
+              title: const Text('Learning Progress'),
+              subtitle: const Text('Completed lessons & ongoing activities'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),

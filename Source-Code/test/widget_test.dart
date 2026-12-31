@@ -18,6 +18,7 @@ import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/mentorship_requests_screen.dart';
+import 'package:marabu_bridge/screens/progress_tracker_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 import 'package:marabu_bridge/screens/skill_browsing_screen.dart';
 import 'package:marabu_bridge/screens/skill_categories_screen.dart';
@@ -495,5 +496,22 @@ void main() {
 
     expect(find.text('Required Materials'), findsOneWidget);
     expect(find.text('Step-by-Step Guidance'), findsOneWidget);
+  });
+
+  testWidgets('ProgressTrackerScreen displays overall progress and updates',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: ProgressTrackerScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('0% Complete'), findsOneWidget);
+    expect(find.text('Completed Lessons'), findsOneWidget);
+    expect(find.text('Ongoing Activities'), findsWidgets);
+
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pump();
+
+    expect(find.text('33% Complete'), findsOneWidget);
   });
 }
