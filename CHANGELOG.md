@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28be314] - 2026-12-31 13:09:55 IST
+
+- **Progression**: `ce1cbd6` --> `4924c14` --> `28be314`
+- **Old Commit Hash**: `ce1cbd6` (changelog commit: `4924c14`)
+- **New Commit Hash**: `28be314`
+- **Timestamp (IST)**: `2026-12-31 13:09:55 IST`
+- **Commit Message**: `feat(learning): add traditional skill lessons with artisan upload`
+
+### Progression Summary
+Added SkillLesson model and offline SharedPreferences persistence (loadSkillLessons/saveSkillLessons).
+Created LearningSectionScreen where artisans can upload traditional skill lessons with title, category, description, optional image URL, and optional video link.
+Wired LearningSectionScreen into ArtisanDashboardScreen (upload enabled) and LearnerDashboardScreen (read-only browsing).
+Added a SkillLesson JSON round-trip unit test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 28be314 for the Prompt 15 learning section.
+
+---
+
 ## [ce1cbd6] - 2026-12-31 13:07:43 IST
 
 - **Progression**: `28ff3a6` --> `82d1488` --> `ce1cbd6`
