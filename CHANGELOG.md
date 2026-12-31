@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8fe13db] - 2026-12-31 11:30:11 IST
+
+- **Progression**: `a95a8d8` --> `8fe13db`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `8fe13db`
+- **Timestamp (IST)**: `2026-12-31 11:30:11 IST`
+- **Commit Message**: `feat(setup): initialize MarabuBridge Flutter app and Android APK config`
+
+### Progression Summary
+Initialized the MarabuBridge Flutter project inside Source-Code/ and renamed the package to marabu_bridge.
+Configured Android applicationId/namespace (com.example.marabu_bridge), MainActivity, manifest label, and optional key.properties release signing.
+Built the clean lib/ folder structure with Material 3 light/dark theme, BridgeItem model, LocalStorageService, and four starter screens.
+Updated widget tests, web metadata, and Source-Code/README.md; flutter analyze/test/build were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__11-01-36.log (143 bytes, last modified 2026-12-31 11:02:57).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+The timestamp precedes the Prompt 1 edits and commit 8fe13db.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
