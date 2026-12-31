@@ -1,0 +1,10 @@
+abstract final class AppConstants {
+  static const String appName = 'MarabuBridge';
+  static const String appTagline = 'Connecting heritage with everyday life';
+  static const String packageId = 'com.example.marabu_bridge';
+  static const String appVersion = '1.0.0';
+
+  // Local SharedPreferences storage keys.
+  static const String storageKeyThemeMode = 'marabu_bridge.theme_mode';
+  static const String storageKeySavedItems = 'marabu_bridge.saved_items';
+}

@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "MarabuBridge",
+    "short_name": "MarabuBridge",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0F6A6E",
+    "theme_color": "#0F6A6E",
+    "description": "MarabuBridge — offline-first mobile application built with Flutter.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
