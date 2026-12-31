@@ -7,6 +7,7 @@ import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/data/heritage_catalog.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
+import 'package:marabu_bridge/models/chat_message.dart';
 import 'package:marabu_bridge/models/learner_profile.dart';
 import 'package:marabu_bridge/models/mentorship_request.dart';
 import 'package:marabu_bridge/models/skill_lesson.dart';
@@ -513,5 +514,24 @@ void main() {
     await tester.pump();
 
     expect(find.text('33% Complete'), findsOneWidget);
+  });
+
+  test('ChatMessage JSON list round-trip', () {
+    final msg = ChatMessage(
+      id: 'msg-1',
+      senderName: 'Priya Nair',
+      senderRole: 'Learner',
+      topic: 'Mentorship',
+      body: 'What type of clay should I use for my first diya?',
+      sentAt: DateTime.utc(2026, 12, 31, 8, 30),
+    );
+
+    final encoded = ChatMessage.encodeList([msg]);
+    final decoded = ChatMessage.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.senderName, 'Priya Nair');
+    expect(decoded.first.topic, 'Mentorship');
+    expect(decoded.first.body, contains('first diya'));
   });
 }

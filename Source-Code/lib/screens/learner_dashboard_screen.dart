@@ -11,6 +11,7 @@ import 'hands_on_activities_screen.dart';
 import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
+import 'messaging_screen.dart';
 import 'progress_tracker_screen.dart';
 import 'skill_browsing_screen.dart';
 
@@ -374,6 +375,27 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.trending_up_outlined, color: colors.tertiary),
               title: const Text('Learning Progress'),
               subtitle: const Text('Completed lessons & ongoing activities'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => MessagingScreen(
+                    currentUserName: profile.name,
+                    currentUserRole: profile.role.label,
+                  ),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.chat_outlined, color: colors.primary),
+              title: const Text('Messages'),
+              subtitle: const Text('Chat with artisans about lessons & mentorship'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
