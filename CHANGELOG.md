@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3e622a8] - 2026-12-31 13:15:40 IST
+
+- **Progression**: `2ecd358` --> `a99a242` --> `3e622a8`
+- **Old Commit Hash**: `2ecd358` (changelog commit: `a99a242`)
+- **New Commit Hash**: `3e622a8`
+- **Timestamp (IST)**: `2026-12-31 13:15:40 IST`
+- **Commit Message**: `feat(chat): add in-app messaging for lessons and mentorship`
+
+### Progression Summary
+Added ChatMessage model and offline SharedPreferences persistence (loadChatMessages/saveChatMessages).
+Created MessagingScreen with role-aware chat bubbles, topic selector (Mentorship or Lesson), timestamps, and message composer.
+Wired Messages into both ArtisanDashboardScreen and LearnerDashboardScreen.
+Added a ChatMessage JSON round-trip unit test; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 3e622a8 for the Prompt 18 in-app messaging feature.
+
+---
+
 ## [2ecd358] - 2026-12-31 13:13:47 IST
 
 - **Progression**: `98656a5` --> `b7ab31f` --> `2ecd358`
