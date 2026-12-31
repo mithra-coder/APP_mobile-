@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'learner_profile_screen.dart';
+import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
 import 'skill_browsing_screen.dart';
 
@@ -317,6 +318,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.handshake_outlined, color: colors.secondary),
               title: const Text('Track Mentorship Requests'),
               subtitle: const Text('Check Pending, Accepted, or Rejected status'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LearningSectionScreen(canUpload: false),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.menu_book_outlined, color: colors.primary),
+              title: const Text('Traditional Skill Lessons'),
+              subtitle: const Text('Watch guides & lessons uploaded by artisans'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),

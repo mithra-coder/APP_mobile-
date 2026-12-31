@@ -16,4 +16,6 @@ abstract final class AppConstants {
       'marabu_bridge.learner_profile';
   static const String storageKeyMentorshipRequests =
       'marabu_bridge.mentorship_requests';
+  static const String storageKeySkillLessons =
+      'marabu_bridge.skill_lessons';
 }

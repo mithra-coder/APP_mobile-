@@ -9,6 +9,7 @@ import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/learner_profile.dart';
 import 'package:marabu_bridge/models/mentorship_request.dart';
+import 'package:marabu_bridge/models/skill_lesson.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
@@ -458,5 +459,26 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ACCEPTED'), findsOneWidget);
+  });
+
+  test('SkillLesson JSON list round-trip', () {
+    final lesson = SkillLesson(
+      id: 'lesson-1',
+      title: 'Wheel Throwing Basics',
+      category: 'Pottery',
+      description: 'Centering clay and shaping your first terracotta bowl.',
+      imageUrl: 'https://example.com/pottery.jpg',
+      videoUrl: 'https://youtube.com/watch?v=demo',
+      authorName: 'Muthuvel Pillai',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final encoded = SkillLesson.encodeList([lesson]);
+    final decoded = SkillLesson.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.title, 'Wheel Throwing Basics');
+    expect(decoded.first.category, 'Pottery');
+    expect(decoded.first.videoUrl, 'https://youtube.com/watch?v=demo');
   });
 }

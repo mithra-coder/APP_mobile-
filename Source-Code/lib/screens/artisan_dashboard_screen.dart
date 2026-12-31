@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'artisan_profile_screen.dart';
+import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
 
 /// Dedicated dashboard for registered Artisans with profile details,
@@ -264,16 +265,22 @@ class ArtisanDashboardScreen extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           HeritageCard(
-            onTap: () => _showFeatureNotice(
-              context,
-              'Share a Craft module will open here.',
-            ),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LearningSectionScreen(
+                    canUpload: true,
+                    authorName: profile.name,
+                  ),
+                ),
+              );
+            },
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.add_circle_outline, color: colors.primary),
               title: const Text('Share a Traditional Skill'),
-              subtitle: const Text('Publish guides, techniques, and craft notes'),
+              subtitle: const Text('Upload lessons with images & video links'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
