@@ -15,6 +15,7 @@ import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
+import 'package:marabu_bridge/screens/skill_categories_screen.dart';
 
 void main() {
   setUp(() {
@@ -325,5 +326,25 @@ void main() {
     expect(saved!.fullName, 'Priya Nair');
     expect(saved!.interests, contains('Crafts'));
     expect(saved!.preferredSkills, contains('Kolam & Rangoli'));
+  });
+
+  testWidgets('SkillCategoriesScreen lists categories and opens artisan details',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: SkillCategoriesScreen()),
+    );
+
+    expect(find.text('Pottery'), findsOneWidget);
+    expect(find.text('Weaving'), findsOneWidget);
+    expect(find.text('Wood Carving'), findsOneWidget);
+    expect(find.text('Traditional Painting'), findsOneWidget);
+    expect(find.text('Embroidery'), findsOneWidget);
+
+    await tester.tap(find.text('Pottery'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Featured Artisans'), findsOneWidget);
+    expect(find.text('Muthuvel Pillai'), findsOneWidget);
+    expect(find.text('Rekha Kumari'), findsOneWidget);
   });
 }
