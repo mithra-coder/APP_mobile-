@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ce1cbd6] - 2026-12-31 13:07:43 IST
+
+- **Progression**: `28ff3a6` --> `82d1488` --> `ce1cbd6`
+- **Old Commit Hash**: `28ff3a6` (changelog commit: `82d1488`)
+- **New Commit Hash**: `ce1cbd6`
+- **Timestamp (IST)**: `2026-12-31 13:07:43 IST`
+- **Commit Message**: `feat(mentorship): add accept/reject workflow and request status tracking`
+
+### Progression Summary
+Added copyWith(status) to MentorshipRequest.
+Created MentorshipRequestsScreen supporting Artisan mode (view, Accept, Reject with offline persistence) and Learner mode (color-coded Pending/Accepted/Rejected status tracking).
+Wired MentorshipRequestsScreen into ArtisanDashboardScreen and LearnerDashboardScreen.
+Added a widget test verifying Accept updates the request status; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit ce1cbd6 for the Prompt 14 mentorship management workflow.
+
+---
+
 ## [28ff3a6] - 2026-12-31 13:05:09 IST
 
 - **Progression**: `031038b` --> `6bd8776` --> `28ff3a6`
