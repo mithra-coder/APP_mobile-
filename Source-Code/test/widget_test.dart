@@ -28,6 +28,7 @@ import 'package:marabu_bridge/screens/register_screen.dart';
 import 'package:marabu_bridge/screens/skill_browsing_screen.dart';
 import 'package:marabu_bridge/screens/skill_categories_screen.dart';
 import 'package:marabu_bridge/screens/skill_detail_screen.dart';
+import 'package:marabu_bridge/services/app_database.dart';
 
 void main() {
   setUp(() {
@@ -612,5 +613,16 @@ void main() {
     expect(decoded.first.type, 'New Lesson');
     expect(decoded.first.isRead, isFalse);
     expect(decoded.first.copyWith(isRead: true).isRead, isTrue);
+  });
+
+  test('AppDatabase returns counts across all collections', () async {
+    SharedPreferences.setMockInitialValues({});
+    const db = AppDatabase();
+    final counts = await db.getCollectionCounts();
+
+    expect(counts['users'], 0);
+    expect(counts['skills'], 5);
+    expect(counts['lessons'], 0);
+    expect(counts['mentorship_requests'], 0);
   });
 }
