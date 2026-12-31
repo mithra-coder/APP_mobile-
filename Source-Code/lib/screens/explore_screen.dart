@@ -4,6 +4,7 @@ import '../data/heritage_catalog.dart';
 import '../models/bridge_item.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/heritage_card.dart';
+import 'skill_browsing_screen.dart';
 import 'skill_categories_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -123,6 +124,35 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   Expanded(
                     child: Text(
                       'Skill Categories & Featured Artisans',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: colors.onSurface,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.arrow_forward, color: colors.onSurfaceVariant, size: 18),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: HeritageCard(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const SkillBrowsingScreen(),
+                  ),
+                );
+              },
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Row(
+                children: [
+                  Icon(Icons.auto_stories_outlined, color: colors.tertiary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Browse Traditional Skills Gallery',
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: colors.onSurface,
                       ),

@@ -15,6 +15,7 @@ import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
+import 'package:marabu_bridge/screens/skill_browsing_screen.dart';
 import 'package:marabu_bridge/screens/skill_categories_screen.dart';
 
 void main() {
@@ -346,5 +347,27 @@ void main() {
     expect(find.text('Featured Artisans'), findsOneWidget);
     expect(find.text('Muthuvel Pillai'), findsOneWidget);
     expect(find.text('Rekha Kumari'), findsOneWidget);
+  });
+
+  testWidgets('SkillBrowsingScreen filters skills and opens artisan sheet',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: SkillBrowsingScreen()),
+    );
+
+    expect(find.text('Terracotta Pottery'), findsOneWidget);
+    expect(find.text('Muthuvel Pillai'), findsOneWidget);
+
+    await tester.tap(find.text('Weaving'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kanchipuram Silk Weaving'), findsOneWidget);
+    expect(find.text('Terracotta Pottery'), findsNothing);
+
+    await tester.tap(find.text('Kanchipuram Silk Weaving'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('About the Artisan'), findsOneWidget);
+    expect(find.text('Kala Devi'), findsWidgets);
   });
 }

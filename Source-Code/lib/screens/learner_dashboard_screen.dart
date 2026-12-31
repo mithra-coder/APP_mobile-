@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'learner_profile_screen.dart';
+import 'skill_browsing_screen.dart';
 
 /// Dedicated dashboard for registered Learners with profile details,
 /// learning progress, navigation menu, and theme shortcuts.
@@ -278,6 +279,24 @@ class LearnerDashboardScreen extends StatelessWidget {
                     : 'Edit Learner Profile',
               ),
               subtitle: const Text('Interests, preferred skills & learning goals'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SkillBrowsingScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.auto_stories_outlined, color: colors.primary),
+              title: const Text('Browse Traditional Skills'),
+              subtitle: const Text('Explore crafts with visuals & artisan details'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),
