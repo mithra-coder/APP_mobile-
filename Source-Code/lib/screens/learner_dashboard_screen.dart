@@ -13,6 +13,7 @@ import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
 import 'messaging_screen.dart';
 import 'progress_tracker_screen.dart';
+import 'session_booking_screen.dart';
 import 'skill_browsing_screen.dart';
 
 /// Dedicated dashboard for registered Learners with profile details,
@@ -396,6 +397,24 @@ class LearnerDashboardScreen extends StatelessWidget {
               leading: Icon(Icons.chat_outlined, color: colors.primary),
               title: const Text('Messages'),
               subtitle: const Text('Chat with artisans about lessons & mentorship'),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const SessionBookingScreen(),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.event_available_outlined, color: colors.secondary),
+              title: const Text('Book Learning Session'),
+              subtitle: const Text('Pick available dates & preferred time slots'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),

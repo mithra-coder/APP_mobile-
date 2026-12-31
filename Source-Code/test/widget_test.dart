@@ -9,6 +9,7 @@ import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/chat_message.dart';
 import 'package:marabu_bridge/models/learner_profile.dart';
+import 'package:marabu_bridge/models/learning_session.dart';
 import 'package:marabu_bridge/models/mentorship_request.dart';
 import 'package:marabu_bridge/models/skill_lesson.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
@@ -533,5 +534,25 @@ void main() {
     expect(decoded.first.senderName, 'Priya Nair');
     expect(decoded.first.topic, 'Mentorship');
     expect(decoded.first.body, contains('first diya'));
+  });
+
+  test('LearningSession JSON list round-trip', () {
+    final session = LearningSession(
+      id: 'sess-1',
+      artisanName: 'Kala Devi',
+      skillName: 'Kanchipuram Silk Weaving',
+      dateLabel: '02 Jan 2027',
+      timeSlot: '11:00 AM',
+      notes: 'Beginner loom overview',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final encoded = LearningSession.encodeList([session]);
+    final decoded = LearningSession.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.dateLabel, '02 Jan 2027');
+    expect(decoded.first.timeSlot, '11:00 AM');
+    expect(decoded.first.status, 'Requested');
   });
 }

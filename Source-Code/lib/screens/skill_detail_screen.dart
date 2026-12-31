@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'mentorship_request_screen.dart';
+import 'session_booking_screen.dart';
 
 /// Detailed skill page displaying description, history, required materials,
 /// difficulty level, and full artisan information.
@@ -341,6 +342,24 @@ class SkillDetailScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.handshake_outlined),
                 label: Text('Request Mentorship from ${artisan.name}'),
+              ),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => SessionBookingScreen(
+                        artisanName: artisan.name,
+                        skillName: artisan.skill,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.event_available_outlined),
+                label: const Text('Book Learning Session'),
               ),
             ),
           ],

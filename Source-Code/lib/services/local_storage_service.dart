@@ -5,6 +5,7 @@ import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
 import '../models/chat_message.dart';
 import '../models/learner_profile.dart';
+import '../models/learning_session.dart';
 import '../models/mentorship_request.dart';
 import '../models/skill_lesson.dart';
 import '../models/user_profile.dart';
@@ -127,6 +128,20 @@ class LocalStorageService {
     await prefs.setString(
       AppConstants.storageKeyChatMessages,
       ChatMessage.encodeList(messages),
+    );
+  }
+
+  Future<List<LearningSession>> loadLearningSessions() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyLearningSessions);
+    return LearningSession.decodeList(raw);
+  }
+
+  Future<void> saveLearningSessions(List<LearningSession> sessions) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyLearningSessions,
+      LearningSession.encodeList(sessions),
     );
   }
 }
