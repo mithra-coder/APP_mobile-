@@ -70,6 +70,11 @@ class _MessagingScreenState extends State<MessagingScreen> {
     _messageController.clear();
     setState(() => _messages = updated);
     await widget.storageService.saveChatMessages(updated);
+    await widget.storageService.pushNotification(
+      type: 'Message',
+      title: 'New $_selectedTopic message',
+      body: '${widget.currentUserName}: $text',
+    );
   }
 
   String _formatTime(DateTime timestamp) {

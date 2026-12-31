@@ -14,6 +14,7 @@ import 'learner_profile_screen.dart';
 import 'learning_section_screen.dart';
 import 'mentorship_requests_screen.dart';
 import 'messaging_screen.dart';
+import 'notifications_screen.dart';
 import 'progress_tracker_screen.dart';
 import 'session_booking_screen.dart';
 import 'skill_browsing_screen.dart';
@@ -76,6 +77,17 @@ class LearnerDashboardScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              IconButton(
+                tooltip: 'Notifications',
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const NotificationsScreen(),
+                    ),
+                  );
+                },
+                icon: Icon(Icons.notifications_outlined, color: colors.primary),
               ),
               IconButton(
                 tooltip: 'Log out',

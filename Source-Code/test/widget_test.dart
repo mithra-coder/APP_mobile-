@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/data/heritage_catalog.dart';
+import 'package:marabu_bridge/models/app_notification.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/chat_message.dart';
@@ -593,5 +594,23 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('The Korvai Interlocking Loom Technique'), findsNothing);
+  });
+
+  test('AppNotification JSON list round-trip', () {
+    final item = AppNotification(
+      id: 'notif-1',
+      type: 'New Lesson',
+      title: 'New lesson: Clay Diya',
+      body: 'Pottery lesson published by Muthuvel Pillai.',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final encoded = AppNotification.encodeList([item]);
+    final decoded = AppNotification.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.type, 'New Lesson');
+    expect(decoded.first.isRead, isFalse);
+    expect(decoded.first.copyWith(isRead: true).isRead, isTrue);
   });
 }

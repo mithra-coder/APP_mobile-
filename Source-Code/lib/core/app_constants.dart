@@ -24,4 +24,6 @@ abstract final class AppConstants {
       'marabu_bridge.learning_sessions';
   static const String storageKeyFeedbackReviews =
       'marabu_bridge.feedback_reviews';
+  static const String storageKeyNotifications =
+      'marabu_bridge.notifications';
 }

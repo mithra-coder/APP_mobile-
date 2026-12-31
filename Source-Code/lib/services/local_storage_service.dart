@@ -1,6 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_constants.dart';
+import '../models/app_notification.dart';
 import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
 import '../models/chat_message.dart';
@@ -158,5 +159,35 @@ class LocalStorageService {
       AppConstants.storageKeyFeedbackReviews,
       FeedbackReview.encodeList(reviews),
     );
+  }
+
+  Future<List<AppNotification>> loadNotifications() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyNotifications);
+    return AppNotification.decodeList(raw);
+  }
+
+  Future<void> saveNotifications(List<AppNotification> items) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyNotifications,
+      AppNotification.encodeList(items),
+    );
+  }
+
+  Future<void> pushNotification({
+    required String type,
+    required String title,
+    required String body,
+  }) async {
+    final existing = await loadNotifications();
+    final notification = AppNotification(
+      id: 'notif-${DateTime.now().millisecondsSinceEpoch}',
+      type: type,
+      title: title,
+      body: body,
+      createdAt: DateTime.now().toUtc(),
+    );
+    await saveNotifications([notification, ...existing]);
   }
 }

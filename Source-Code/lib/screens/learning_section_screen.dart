@@ -58,6 +58,11 @@ class _LearningSectionScreenState extends State<LearningSectionScreen> {
     final updated = [lesson, ..._lessons];
     setState(() => _lessons = updated);
     await widget.storageService.saveSkillLessons(updated);
+    await widget.storageService.pushNotification(
+      type: 'New Lesson',
+      title: 'New lesson: ${lesson.title}',
+      body: '${lesson.category} lesson published by ${lesson.authorName}.',
+    );
 
     if (!mounted) {
       return;

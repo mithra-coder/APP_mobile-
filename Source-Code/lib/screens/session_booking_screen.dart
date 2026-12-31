@@ -121,6 +121,11 @@ class _SessionBookingScreenState extends State<SessionBookingScreen> {
     _notesController.clear();
     setState(() => _sessions = updated);
     await widget.storageService.saveLearningSessions(updated);
+    await widget.storageService.pushNotification(
+      type: 'Session Update',
+      title: 'Session requested: ${session.skillName}',
+      body: '${session.dateLabel} at ${session.timeSlot} with ${session.artisanName}.',
+    );
 
     if (!mounted) {
       return;

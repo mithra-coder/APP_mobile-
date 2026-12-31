@@ -77,6 +77,11 @@ class _MentorshipRequestScreenState extends State<MentorshipRequestScreen> {
 
     final existing = await widget.storageService.loadMentorshipRequests();
     await widget.storageService.saveMentorshipRequests([request, ...existing]);
+    await widget.storageService.pushNotification(
+      type: 'Mentorship Request',
+      title: 'New request for ${request.preferredSkill}',
+      body: 'Sent to ${request.artisanName} (${request.categoryName}).',
+    );
     widget.onRequestSent?.call(request);
 
     if (!mounted) {
