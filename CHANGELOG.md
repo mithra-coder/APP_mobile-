@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [031038b] - 2026-12-31 13:02:53 IST
+
+- **Progression**: `0b78c99` --> `a3501dd` --> `031038b`
+- **Old Commit Hash**: `0b78c99` (changelog commit: `a3501dd`)
+- **New Commit Hash**: `031038b`
+- **Timestamp (IST)**: `2026-12-31 13:02:53 IST`
+- **Commit Message**: `feat(skills): add detailed skill pages with history, materials, and difficulty`
+
+### Progression Summary
+Extended SkillArtisan model and skill_categories_data.dart with history, requiredMaterials, and difficultyLevel for all 10 featured skills.
+Created SkillDetailScreen displaying a visual hero banner, difficulty badge, skill description, history & heritage, required materials checklist, and artisan information card.
+Wired navigation to SkillDetailScreen from both SkillBrowsingScreen and SkillCategoryDetailScreen.
+Added widget tests for SkillDetailScreen; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 031038b for the Prompt 12 detailed skill pages.
+
+---
+
 ## [0b78c99] - 2026-12-31 13:01:50 IST
 
 - **Progression**: `c53f9b4` --> `f713c3c` --> `0b78c99`
