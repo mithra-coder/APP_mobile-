@@ -4,6 +4,7 @@ import '../core/app_constants.dart';
 import '../models/artisan_profile.dart';
 import '../models/bridge_item.dart';
 import '../models/learner_profile.dart';
+import '../models/mentorship_request.dart';
 import '../models/user_profile.dart';
 
 class LocalStorageService {
@@ -82,6 +83,20 @@ class LocalStorageService {
     await prefs.setString(
       AppConstants.storageKeyLearnerProfile,
       profile.encode(),
+    );
+  }
+
+  Future<List<MentorshipRequest>> loadMentorshipRequests() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyMentorshipRequests);
+    return MentorshipRequest.decodeList(raw);
+  }
+
+  Future<void> saveMentorshipRequests(List<MentorshipRequest> requests) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyMentorshipRequests,
+      MentorshipRequest.encodeList(requests),
     );
   }
 }

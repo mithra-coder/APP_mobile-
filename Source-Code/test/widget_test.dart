@@ -8,6 +8,7 @@ import 'package:marabu_bridge/data/heritage_catalog.dart';
 import 'package:marabu_bridge/models/artisan_profile.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
 import 'package:marabu_bridge/models/learner_profile.dart';
+import 'package:marabu_bridge/models/mentorship_request.dart';
 import 'package:marabu_bridge/models/user_profile.dart';
 import 'package:marabu_bridge/screens/artisan_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
@@ -408,5 +409,24 @@ void main() {
 
     expect(find.text('Kutch Mirror Embroidery'), findsOneWidget);
     expect(find.text('Terracotta Pottery'), findsNothing);
+  });
+
+  test('MentorshipRequest JSON list round-trip', () {
+    final req = MentorshipRequest(
+      id: 'req-1',
+      artisanName: 'Muthuvel Pillai',
+      categoryName: 'Pottery',
+      preferredSkill: 'Terracotta Pottery',
+      learningInterest: 'Learn wheel throwing and natural clay preparation.',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+
+    final encoded = MentorshipRequest.encodeList([req]);
+    final decoded = MentorshipRequest.decodeList(encoded);
+
+    expect(decoded, hasLength(1));
+    expect(decoded.first.artisanName, 'Muthuvel Pillai');
+    expect(decoded.first.preferredSkill, 'Terracotta Pottery');
+    expect(decoded.first.status, 'Pending');
   });
 }

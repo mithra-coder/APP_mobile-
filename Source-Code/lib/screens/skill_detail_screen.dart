@@ -4,6 +4,7 @@ import '../models/skill_category.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'mentorship_request_screen.dart';
 
 /// Detailed skill page displaying description, history, required materials,
 /// difficulty level, and full artisan information.
@@ -322,6 +323,24 @@ class SkillDetailScreen extends StatelessWidget {
                   const SizedBox(height: 10),
                   Text(artisan.bio, style: theme.textTheme.bodyMedium),
                 ],
+              ),
+            ),
+            const SizedBox(height: 20),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => MentorshipRequestScreen(
+                        category: category,
+                        artisan: artisan,
+                      ),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.handshake_outlined),
+                label: Text('Request Mentorship from ${artisan.name}'),
               ),
             ),
           ],
