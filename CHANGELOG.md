@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2ecd358] - 2026-12-31 13:13:47 IST
+
+- **Progression**: `98656a5` --> `b7ab31f` --> `2ecd358`
+- **Old Commit Hash**: `98656a5` (changelog commit: `b7ab31f`)
+- **New Commit Hash**: `2ecd358`
+- **Timestamp (IST)**: `2026-12-31 13:13:47 IST`
+- **Commit Message**: `feat(progress): add learning progress tracker for lessons and activities`
+
+### Progression Summary
+Created ProgressTrackerScreen displaying overall learning progress percentage with a LinearProgressIndicator, Completed Lessons count, and Ongoing Activities count.
+Listed hands-on activities and uploaded lessons with interactive completion checkboxes that recalculate overall progress immediately.
+Wired Learning Progress into LearnerDashboardScreen.
+Added a widget test verifying progress updates from 0% to 33%; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 2ecd358 for the Prompt 17 learning progress tracker.
+
+---
+
 ## [98656a5] - 2026-12-31 13:11:40 IST
 
 - **Progression**: `28be314` --> `d3f7b7c` --> `98656a5`
