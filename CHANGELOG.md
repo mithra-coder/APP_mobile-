@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a770326] - 2026-12-31 12:35:34 IST
+
+- **Progression**: `9cd0f36` --> `f473e60` --> `a770326`
+- **Old Commit Hash**: `9cd0f36` (changelog commit: `f473e60`)
+- **New Commit Hash**: `a770326`
+- **Timestamp (IST)**: `2026-12-31 12:35:34 IST`
+- **Commit Message**: `feat(dashboard): add separate Artisan and Learner dashboards`
+
+### Progression Summary
+Created ArtisanDashboardScreen with artisan profile details, quick metrics, Share a Traditional Skill, Manage Workshops, and navigation menu.
+Created LearnerDashboardScreen with learner profile details, progress counters, Continue Learning featured card, theme chips, and navigation menu.
+Wired role-based dashboard routing into MarabuBridgeApp when signed in with a UserProfile.
+Added widget tests for both dashboards; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit a770326 for the Prompt 6 role-based dashboards.
+
+---
+
 ## [9cd0f36] - 2026-12-31 12:32:12 IST
 
 - **Progression**: `2167dcd` --> `3ae7db4` --> `9cd0f36`
