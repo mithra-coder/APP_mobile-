@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_constants.dart';
 import '../models/bridge_item.dart';
+import '../models/user_profile.dart';
 
 class LocalStorageService {
   const LocalStorageService();
@@ -27,6 +28,20 @@ class LocalStorageService {
     await prefs.setString(
       AppConstants.storageKeySavedItems,
       BridgeItem.encodeList(items),
+    );
+  }
+
+  Future<UserProfile?> loadUserProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(AppConstants.storageKeyUserProfile);
+    return UserProfile.decode(raw);
+  }
+
+  Future<void> saveUserProfile(UserProfile profile) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      AppConstants.storageKeyUserProfile,
+      profile.encode(),
     );
   }
 }

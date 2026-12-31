@@ -8,4 +8,5 @@ abstract final class AppConstants {
   // Local SharedPreferences storage keys.
   static const String storageKeyThemeMode = 'marabu_bridge.theme_mode';
   static const String storageKeySavedItems = 'marabu_bridge.saved_items';
+  static const String storageKeyUserProfile = 'marabu_bridge.user_profile';
 }

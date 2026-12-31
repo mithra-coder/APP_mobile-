@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/app_constants.dart';
 import 'data/heritage_catalog.dart';
 import 'models/bridge_item.dart';
+import 'models/user_profile.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
 import 'screens/explore_screen.dart';
@@ -34,6 +35,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   int _selectedIndex = AppTab.home.index;
   String _selectedCategory = 'All';
   List<BridgeItem> _savedItems = const [];
+  UserProfile? _userProfile;
   late bool _showSplash;
 
   @override
@@ -46,6 +48,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
   Future<void> _loadInitialState() async {
     final savedTheme = await widget.storageService.loadThemeModeName();
     final savedItems = await widget.storageService.loadSavedItems();
+    final userProfile = await widget.storageService.loadUserProfile();
     if (!mounted) {
       return;
     }
@@ -55,7 +58,19 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
         _themeMode = mode;
       }
       _savedItems = savedItems;
+      _userProfile = userProfile;
     });
+  }
+
+  Future<void> _handleRegistered(UserProfile profile) async {
+    setState(() => _userProfile = profile);
+    await widget.storageService.saveUserProfile(profile);
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text('Welcome, ${profile.name} (${profile.role.label})!'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
   }
 
   ThemeMode? _parseThemeMode(String name) {
@@ -134,6 +149,8 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
       AboutScreen(
         themeMode: _themeMode,
         onThemeModeChanged: _updateThemeMode,
+        userProfile: _userProfile,
+        onRegistered: _handleRegistered,
       ),
     ];
 

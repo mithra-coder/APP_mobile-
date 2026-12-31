@@ -1,19 +1,25 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../models/user_profile.dart';
 import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'register_screen.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({
     super.key,
     required this.themeMode,
     required this.onThemeModeChanged,
+    required this.onRegistered,
+    this.userProfile,
   });
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeModeChanged;
+  final ValueChanged<UserProfile> onRegistered;
+  final UserProfile? userProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +47,58 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const TempleBorderDivider(verticalPadding: 18),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => RegisterScreen(
+                    initialProfile: userProfile,
+                    onRegistered: onRegistered,
+                  ),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: colors.primary.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(
+                    userProfile == null
+                        ? Icons.person_add_outlined
+                        : Icons.badge_outlined,
+                    color: colors.primary,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        userProfile == null
+                            ? 'Register Account'
+                            : userProfile!.name,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      Text(
+                        userProfile == null
+                            ? 'Join as an Artisan or Learner'
+                            : '${userProfile!.role.label} · ${userProfile!.email}',
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.arrow_forward, color: colors.onSurfaceVariant),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           HeritageCard(
             padding: const EdgeInsets.all(16),
             child: Column(

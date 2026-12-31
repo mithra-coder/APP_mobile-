@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:marabu_bridge/app.dart';
 import 'package:marabu_bridge/core/app_constants.dart';
 import 'package:marabu_bridge/models/bridge_item.dart';
+import 'package:marabu_bridge/models/user_profile.dart';
+import 'package:marabu_bridge/screens/register_screen.dart';
 
 void main() {
   setUp(() {
@@ -82,5 +85,35 @@ void main() {
     expect(decoded.first.category, item.category);
     expect(decoded.first.summary, item.summary);
     expect(decoded.first.createdAt, item.createdAt);
+  });
+
+  testWidgets('RegisterScreen validates inputs and submits selected role',
+      (tester) async {
+    UserProfile? registered;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: RegisterScreen(
+          onRegistered: (profile) => registered = profile,
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Artisan'));
+    await tester.pump();
+    expect(find.text('Register as Artisan'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'Meera Devi');
+    await tester.enterText(find.byType(TextFormField).at(1), 'meera@example.com');
+    await tester.enterText(find.byType(TextFormField).at(2), '9876543210');
+    await tester.enterText(find.byType(TextFormField).at(3), 'secret123');
+
+    await tester.tap(find.text('Register as Artisan'));
+    await tester.pumpAndSettle();
+
+    expect(registered, isNotNull);
+    expect(registered!.name, 'Meera Devi');
+    expect(registered!.email, 'meera@example.com');
+    expect(registered!.phone, '9876543210');
+    expect(registered!.role, UserRole.artisan);
   });
 }
