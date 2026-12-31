@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [979368b] - 2026-12-31 14:25:22 IST
+
+- **Progression**: `3bd18bd` --> `43e9f45` --> `979368b`
+- **Old Commit Hash**: `3bd18bd` (changelog commit: `43e9f45`)
+- **New Commit Hash**: `979368b`
+- **Timestamp (IST)**: `2026-12-31 14:25:22 IST`
+- **Commit Message**: `docs(release): finalize MarabuBridge README and APK build guide`
+
+### Progression Summary
+Finalized root README.md with the complete MarabuBridge feature list, architecture overview, technology table, and Android APK/AAB build guide.
+Verified Android build configuration (applicationId com.example.marabu_bridge, optional key.properties release signing with debug fallback).
+Confirmed all 25 prompts are implemented and committed across the repository.
+Release APK/AAB build was not executed because flutter is missing from PATH in this environment.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 979368b for Prompt 25 release finalization.
+
+---
+
 ## [3bd18bd] - 2026-12-31 13:32:06 IST
 
 - **Progression**: `a56589f` --> `4c00813` --> `3bd18bd`
