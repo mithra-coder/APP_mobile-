@@ -15,6 +15,7 @@ import 'package:marabu_bridge/screens/artisan_profile_screen.dart';
 import 'package:marabu_bridge/screens/learner_dashboard_screen.dart';
 import 'package:marabu_bridge/screens/learner_profile_screen.dart';
 import 'package:marabu_bridge/screens/login_screen.dart';
+import 'package:marabu_bridge/screens/mentorship_requests_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 import 'package:marabu_bridge/screens/skill_browsing_screen.dart';
 import 'package:marabu_bridge/screens/skill_categories_screen.dart';
@@ -428,5 +429,34 @@ void main() {
     expect(decoded.first.artisanName, 'Muthuvel Pillai');
     expect(decoded.first.preferredSkill, 'Terracotta Pottery');
     expect(decoded.first.status, 'Pending');
+  });
+
+  testWidgets('Artisan can accept mentorship request and status updates',
+      (tester) async {
+    final req = MentorshipRequest(
+      id: 'req-42',
+      artisanName: 'Kala Devi',
+      categoryName: 'Weaving',
+      preferredSkill: 'Kanchipuram Silk Weaving',
+      learningInterest: 'Interested in learning korvai borders.',
+      createdAt: DateTime.utc(2026, 12, 31),
+    );
+    SharedPreferences.setMockInitialValues({
+      AppConstants.storageKeyMentorshipRequests:
+          MentorshipRequest.encodeList([req]),
+    });
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: MentorshipRequestsScreen(isArtisanView: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PENDING'), findsOneWidget);
+    await tester.tap(find.text('Accept'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('ACCEPTED'), findsOneWidget);
   });
 }

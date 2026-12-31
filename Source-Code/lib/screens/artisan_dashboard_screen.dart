@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
 import 'artisan_profile_screen.dart';
+import 'mentorship_requests_screen.dart';
 
 /// Dedicated dashboard for registered Artisans with profile details,
 /// quick metrics, navigation menu, and craft-sharing features.
@@ -239,6 +240,25 @@ class ArtisanDashboardScreen extends StatelessWidget {
               subtitle: const Text(
                 'Photo, skill, experience, location, language & bio',
               ),
+              trailing: const Icon(Icons.arrow_forward),
+            ),
+          ),
+          const SizedBox(height: 10),
+          HeritageCard(
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      const MentorshipRequestsScreen(isArtisanView: true),
+                ),
+              );
+            },
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(Icons.handshake_outlined, color: colors.secondary),
+              title: const Text('Mentorship Requests'),
+              subtitle: const Text('View, accept, or reject learner requests'),
               trailing: const Icon(Icons.arrow_forward),
             ),
           ),

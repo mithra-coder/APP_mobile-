@@ -20,6 +20,18 @@ class MentorshipRequest {
   final DateTime createdAt;
   final String status;
 
+  MentorshipRequest copyWith({String? status}) {
+    return MentorshipRequest(
+      id: id,
+      artisanName: artisanName,
+      categoryName: categoryName,
+      preferredSkill: preferredSkill,
+      learningInterest: learningInterest,
+      createdAt: createdAt,
+      status: status ?? this.status,
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
