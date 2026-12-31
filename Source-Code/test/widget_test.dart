@@ -17,6 +17,7 @@ import 'package:marabu_bridge/screens/login_screen.dart';
 import 'package:marabu_bridge/screens/register_screen.dart';
 import 'package:marabu_bridge/screens/skill_browsing_screen.dart';
 import 'package:marabu_bridge/screens/skill_categories_screen.dart';
+import 'package:marabu_bridge/screens/skill_detail_screen.dart';
 
 void main() {
   setUp(() {
@@ -367,8 +368,27 @@ void main() {
     await tester.tap(find.text('Kanchipuram Silk Weaving'));
     await tester.pumpAndSettle();
 
-    expect(find.text('About the Artisan'), findsOneWidget);
+    expect(find.text('Skill Description'), findsOneWidget);
+    expect(find.text('History & Heritage'), findsOneWidget);
+    expect(find.text('Required Materials'), findsOneWidget);
+    expect(find.text('Artisan Information'), findsOneWidget);
     expect(find.text('Kala Devi'), findsWidgets);
+  });
+
+  testWidgets('SkillDetailScreen displays full skill details', (tester) async {
+    final category = SkillCategoriesData.categories.first;
+    final artisan = category.artisans.first;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SkillDetailScreen(category: category, artisan: artisan),
+      ),
+    );
+
+    expect(find.text('Difficulty: ${artisan.difficultyLevel}'), findsOneWidget);
+    expect(find.text('Skill Description'), findsOneWidget);
+    expect(find.text('History & Heritage'), findsOneWidget);
+    expect(find.text('Required Materials'), findsOneWidget);
+    expect(find.text('Artisan Information'), findsOneWidget);
   });
 
   testWidgets('SkillBrowsingScreen filters by location and skill name',

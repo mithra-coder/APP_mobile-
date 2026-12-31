@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/empty_state_view.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'skill_detail_screen.dart';
 
 /// Browsing page where learners explore traditional skills with visual
 /// heritage artwork banners, descriptions, and full artisan details.
@@ -272,96 +273,13 @@ class _SkillBrowsingScreenState extends State<SkillBrowsingScreen> {
   }
 
   void _openDetails(_SkillBrowseEntry entry) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final gradient = _gradientForCategory(entry.category.id);
-
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: colors.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SkillDetailScreen(
+          category: entry.category,
+          artisan: entry.artisan,
+        ),
       ),
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: colors.outline,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: gradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                    ),
-                    child: KolamBackdrop(
-                      patternColor: const Color(0xFFFFE7C2),
-                      opacity: 0.16,
-                      child: SizedBox(
-                        height: 120,
-                        width: double.infinity,
-                        child: Center(
-                          child: Icon(
-                            _iconForCategory(entry.category.id),
-                            size: 52,
-                            color: const Color(0xFFFFFAF2),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  entry.category.name.toUpperCase(),
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: colors.primary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(entry.artisan.skill, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: 8),
-                Text(entry.category.description, style: theme.textTheme.bodyMedium),
-                const TempleBorderDivider(verticalPadding: 14),
-                Text('About the Artisan', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 6),
-                Text(entry.artisan.name, style: theme.textTheme.titleLarge),
-                const SizedBox(height: 4),
-                Text(
-                  '${entry.artisan.experienceYears} years experience · ${entry.artisan.location}',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  'Languages: ${entry.artisan.language}',
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 8),
-                Text(entry.artisan.bio, style: theme.textTheme.bodyMedium),
-              ],
-            ),
-          ),
-        );
-      },
     );
   }
 

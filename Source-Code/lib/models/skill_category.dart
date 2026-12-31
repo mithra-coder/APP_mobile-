@@ -7,6 +7,9 @@ class SkillArtisan {
     required this.location,
     required this.language,
     required this.bio,
+    this.history = '',
+    this.requiredMaterials = const [],
+    this.difficultyLevel = 'Intermediate',
   });
 
   final String name;
@@ -15,6 +18,9 @@ class SkillArtisan {
   final String location;
   final String language;
   final String bio;
+  final String history;
+  final List<String> requiredMaterials;
+  final String difficultyLevel;
 }
 
 /// A traditional craft / skill category with its associated artisans.

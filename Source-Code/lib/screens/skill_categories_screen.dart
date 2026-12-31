@@ -4,6 +4,7 @@ import '../data/skill_categories_data.dart';
 import '../models/skill_category.dart';
 import '../widgets/heritage_card.dart';
 import '../widgets/kolam_pattern.dart';
+import 'skill_detail_screen.dart';
 
 /// Directory screen listing traditional skill categories (Pottery, Weaving,
 /// Wood Carving, Traditional Painting, Embroidery) with navigation to artisan
@@ -128,6 +129,16 @@ class SkillCategoryDetailScreen extends StatelessWidget {
               (artisan) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: HeritageCard(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SkillDetailScreen(
+                          category: category,
+                          artisan: artisan,
+                        ),
+                      ),
+                    );
+                  },
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
