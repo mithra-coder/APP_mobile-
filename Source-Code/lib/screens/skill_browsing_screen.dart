@@ -24,6 +24,8 @@ class SkillBrowsingScreen extends StatefulWidget {
 class _SkillBrowsingScreenState extends State<SkillBrowsingScreen> {
   final TextEditingController _searchController = TextEditingController();
   late String _selectedCategory;
+  String _selectedLocation = 'All';
+  String _selectedSkill = 'All';
   String _query = '';
 
   @override
@@ -48,18 +50,190 @@ class _SkillBrowsingScreenState extends State<SkillBrowsingScreen> {
     return entries;
   }
 
+  String _extractRegion(String location) {
+    final parts = location.split(',');
+    return parts.length > 1 ? parts.last.trim() : location.trim();
+  }
+
+  List<String> get _locations {
+    final regions = _allEntries
+        .map((e) => _extractRegion(e.artisan.location))
+        .toSet()
+        .toList()
+      ..sort();
+    return ['All', ...regions];
+  }
+
+  List<String> get _skillNames {
+    final skills = _allEntries
+        .where(
+          (e) =>
+              _selectedCategory == 'All' ||
+              e.category.name == _selectedCategory,
+        )
+        .map((e) => e.artisan.skill)
+        .toSet()
+        .toList()
+      ..sort();
+    return ['All', ...skills];
+  }
+
+  int get _activeFilterCount {
+    var count = 0;
+    if (_selectedCategory != 'All') count++;
+    if (_selectedLocation != 'All') count++;
+    if (_selectedSkill != 'All') count++;
+    return count;
+  }
+
+  void _resetFilters() {
+    _searchController.clear();
+    setState(() {
+      _query = '';
+      _selectedCategory = 'All';
+      _selectedLocation = 'All';
+      _selectedSkill = 'All';
+    });
+  }
+
+  void _openFilterSheet() {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final categoryNames = [
+      'All',
+      ...SkillCategoriesData.categories.map((c) => c.name),
+    ];
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: colors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setModalState) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            'Filter Skills & Artisans',
+                            style: theme.textTheme.titleLarge,
+                          ),
+                          const Spacer(),
+                          TextButton(
+                            onPressed: () {
+                              _resetFilters();
+                              setModalState(() {});
+                            },
+                            child: const Text('Clear all'),
+                          ),
+                        ],
+                      ),
+                      const TempleBorderDivider(verticalPadding: 8),
+                      Text('Category', style: theme.textTheme.titleSmall),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: categoryNames.map((name) {
+                          return ChoiceChip(
+                            label: Text(name),
+                            selected: _selectedCategory == name,
+                            onSelected: (_) {
+                              setState(() {
+                                _selectedCategory = name;
+                                if (!_skillNames.contains(_selectedSkill)) {
+                                  _selectedSkill = 'All';
+                                }
+                              });
+                              setModalState(() {});
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 16),
+                      Text('Location', style: theme.textTheme.titleSmall),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: _locations.map((loc) {
+                          return ChoiceChip(
+                            label: Text(loc),
+                            selected: _selectedLocation == loc,
+                            onSelected: (_) {
+                              setState(() => _selectedLocation = loc);
+                              setModalState(() {});
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 16),
+                      Text('Skill Name', style: theme.textTheme.titleSmall),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: _skillNames.map((skill) {
+                          return ChoiceChip(
+                            label: Text(skill),
+                            selected: _selectedSkill == skill,
+                            onSelected: (_) {
+                              setState(() => _selectedSkill = skill);
+                              setModalState(() {});
+                            },
+                          );
+                        }).toList(),
+                      ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: Text(
+                            'Show ${_filteredEntries.length} matching ${_filteredEntries.length == 1 ? 'result' : 'results'}',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   List<_SkillBrowseEntry> get _filteredEntries {
     final q = _query.trim().toLowerCase();
     return _allEntries.where((entry) {
       final matchesCategory = _selectedCategory == 'All' ||
           entry.category.name == _selectedCategory;
+      final matchesLocation = _selectedLocation == 'All' ||
+          _extractRegion(entry.artisan.location) == _selectedLocation;
+      final matchesSkill = _selectedSkill == 'All' ||
+          entry.artisan.skill == _selectedSkill;
       final matchesQuery = q.isEmpty ||
           entry.artisan.skill.toLowerCase().contains(q) ||
           entry.category.name.toLowerCase().contains(q) ||
           entry.artisan.name.toLowerCase().contains(q) ||
           entry.artisan.location.toLowerCase().contains(q) ||
           entry.artisan.bio.toLowerCase().contains(q);
-      return matchesCategory && matchesQuery;
+      return matchesCategory &&
+          matchesLocation &&
+          matchesSkill &&
+          matchesQuery;
     }).toList();
   }
 
@@ -202,7 +376,20 @@ class _SkillBrowsingScreenState extends State<SkillBrowsingScreen> {
     final entries = _filteredEntries;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Browse Traditional Skills')),
+      appBar: AppBar(
+        title: const Text('Browse Traditional Skills'),
+        actions: [
+          IconButton(
+            tooltip: 'Filter by category, location, or skill',
+            onPressed: _openFilterSheet,
+            icon: Badge(
+              isLabelVisible: _activeFilterCount > 0,
+              label: Text('$_activeFilterCount'),
+              child: const Icon(Icons.tune),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -239,26 +426,58 @@ class _SkillBrowsingScreenState extends State<SkillBrowsingScreen> {
                   label: Text(name),
                   selected: _selectedCategory == name,
                   showCheckmark: false,
-                  onSelected: (_) => setState(() => _selectedCategory = name),
+                  onSelected: (_) => setState(() {
+                    _selectedCategory = name;
+                    if (!_skillNames.contains(_selectedSkill)) {
+                      _selectedSkill = 'All';
+                    }
+                  }),
                 );
               },
             ),
           ),
-          const SizedBox(height: 12),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+            child: Row(
+              children: [
+                Text(
+                  '${entries.length} ${entries.length == 1 ? 'result' : 'results'}',
+                  style: theme.textTheme.labelMedium,
+                ),
+                if (_selectedLocation != 'All') ...[
+                  const SizedBox(width: 8),
+                  InputChip(
+                    label: Text(_selectedLocation),
+                    onDeleted: () => setState(() => _selectedLocation = 'All'),
+                  ),
+                ],
+                if (_selectedSkill != 'All') ...[
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: InputChip(
+                      label: Text(_selectedSkill, overflow: TextOverflow.ellipsis),
+                      onDeleted: () => setState(() => _selectedSkill = 'All'),
+                    ),
+                  ),
+                ],
+                const Spacer(),
+                if (_activeFilterCount > 0 || _query.isNotEmpty)
+                  TextButton(
+                    onPressed: _resetFilters,
+                    child: const Text('Reset'),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
           Expanded(
             child: entries.isEmpty
                 ? EmptyStateView(
                     icon: Icons.search_off_outlined,
                     title: 'No skills found',
-                    message: 'Try a different keyword or select another category.',
+                    message: 'Try a different keyword or adjust your filters.',
                     actionLabel: 'Reset filters',
-                    onAction: () {
-                      _searchController.clear();
-                      setState(() {
-                        _query = '';
-                        _selectedCategory = 'All';
-                      });
-                    },
+                    onAction: _resetFilters,
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),

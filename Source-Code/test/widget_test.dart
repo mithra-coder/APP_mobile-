@@ -370,4 +370,23 @@ void main() {
     expect(find.text('About the Artisan'), findsOneWidget);
     expect(find.text('Kala Devi'), findsWidgets);
   });
+
+  testWidgets('SkillBrowsingScreen filters by location and skill name',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: SkillBrowsingScreen()),
+    );
+
+    await tester.tap(find.byTooltip('Filter by category, location, or skill'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filter Skills & Artisans'), findsOneWidget);
+    await tester.tap(find.text('Gujarat'));
+    await tester.pump();
+    await tester.tap(find.text('Show 1 matching result'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kutch Mirror Embroidery'), findsOneWidget);
+    expect(find.text('Terracotta Pottery'), findsNothing);
+  });
 }
