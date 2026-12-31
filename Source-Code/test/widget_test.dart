@@ -9,15 +9,43 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('MarabuBridge app shell renders navigation', (tester) async {
+  testWidgets('MarabuBridge heritage shell renders navigation and greeting',
+      (tester) async {
     await tester.pumpWidget(const MarabuBridgeApp());
     await tester.pumpAndSettle();
 
     expect(find.text('MarabuBridge'), findsWidgets);
+    expect(find.text('Vanakkam · Namaste'), findsOneWidget);
+    expect(find.text('Browse by Theme'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
     expect(find.text('About'), findsOneWidget);
+  });
+
+  testWidgets('Exploring, filtering, and bookmarking updates Saved tab',
+      (tester) async {
+    await tester.pumpWidget(const MarabuBridgeApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kolam & Rangoli'), findsOneWidget);
+
+    await tester.tap(find.text('Crafts'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kanchipuram Silk Weaves'), findsOneWidget);
+    expect(find.text('Kolam & Rangoli'), findsNothing);
+
+    await tester.tap(find.byTooltip('Save story').first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Saved'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kanchipuram Silk Weaves'), findsOneWidget);
   });
 
   test('BridgeItem JSON list round-trip', () {

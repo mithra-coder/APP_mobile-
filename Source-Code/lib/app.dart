@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
+import 'data/heritage_catalog.dart';
+import 'models/bridge_item.dart';
 import 'routes/app_routes.dart';
 import 'screens/about_screen.dart';
 import 'screens/explore_screen.dart';
@@ -22,24 +24,33 @@ class MarabuBridgeApp extends StatefulWidget {
 }
 
 class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
+  final GlobalKey<ScaffoldMessengerState> _messengerKey =
+      GlobalKey<ScaffoldMessengerState>();
+
   ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = AppTab.home.index;
+  String _selectedCategory = 'All';
+  List<BridgeItem> _savedItems = const [];
 
   @override
   void initState() {
     super.initState();
-    _loadThemePreference();
+    _loadInitialState();
   }
 
-  Future<void> _loadThemePreference() async {
-    final saved = await widget.storageService.loadThemeModeName();
-    if (!mounted || saved == null) {
+  Future<void> _loadInitialState() async {
+    final savedTheme = await widget.storageService.loadThemeModeName();
+    final savedItems = await widget.storageService.loadSavedItems();
+    if (!mounted) {
       return;
     }
-    final mode = _parseThemeMode(saved);
-    if (mode != null && mode != _themeMode) {
-      setState(() => _themeMode = mode);
-    }
+    final mode = savedTheme == null ? null : _parseThemeMode(savedTheme);
+    setState(() {
+      if (mode != null) {
+        _themeMode = mode;
+      }
+      _savedItems = savedItems;
+    });
   }
 
   ThemeMode? _parseThemeMode(String name) {
@@ -56,19 +67,65 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
     await widget.storageService.saveThemeModeName(mode.name);
   }
 
+  Future<void> _toggleSave(BridgeItem item) async {
+    final exists = _savedItems.any((saved) => saved.id == item.id);
+    final updated = exists
+        ? _savedItems.where((saved) => saved.id != item.id).toList()
+        : [item, ..._savedItems];
+
+    setState(() => _savedItems = updated);
+    await widget.storageService.saveSavedItems(updated);
+
+    _messengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(
+          exists
+              ? 'Removed "${item.title}" from Saved'
+              : 'Saved "${item.title}" for offline reading',
+        ),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
   void _selectTab(AppTab tab) {
     setState(() => _selectedIndex = tab.index);
   }
 
+  void _openCategory(String category) {
+    setState(() {
+      _selectedCategory = category;
+      _selectedIndex = AppTab.explore.index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final savedIds = _savedItems.map((item) => item.id).toSet();
+    final featuredItem = HeritageCatalog.items.first;
+
     final destinations = <Widget>[
       HomeScreen(
-        onExplore: () => _selectTab(AppTab.explore),
+        savedCount: _savedItems.length,
+        featuredItem: featuredItem,
+        isFeaturedSaved: savedIds.contains(featuredItem.id),
+        onExplore: () => _openCategory('All'),
+        onSelectCategory: _openCategory,
         onOpenSaved: () => _selectTab(AppTab.saved),
+        onToggleSave: _toggleSave,
       ),
-      const ExploreScreen(),
-      const SavedScreen(),
+      ExploreScreen(
+        selectedCategory: _selectedCategory,
+        savedIds: savedIds,
+        onCategoryChanged: (category) =>
+            setState(() => _selectedCategory = category),
+        onToggleSave: _toggleSave,
+      ),
+      SavedScreen(
+        savedItems: _savedItems,
+        onToggleSave: _toggleSave,
+        onExplore: () => _openCategory('All'),
+      ),
       AboutScreen(
         themeMode: _themeMode,
         onThemeModeChanged: _updateThemeMode,
@@ -77,6 +134,7 @@ class _MarabuBridgeAppState extends State<MarabuBridgeApp> {
 
     return MaterialApp(
       title: AppConstants.appName,
+      scaffoldMessengerKey: _messengerKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
