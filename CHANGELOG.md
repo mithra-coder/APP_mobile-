@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [18cca4c] - 2026-12-31 12:45:10 IST
+
+- **Progression**: `39dd815` --> `b0fe164` --> `18cca4c`
+- **Old Commit Hash**: `39dd815` (changelog commit: `b0fe164`)
+- **New Commit Hash**: `18cca4c`
+- **Timestamp (IST)**: `2026-12-31 12:45:10 IST`
+- **Commit Message**: `feat(learner): add learner profile creation and editing screen`
+
+### Progression Summary
+Added LearnerProfile model and offline SharedPreferences persistence (loadLearnerProfile/saveLearnerProfile).
+Created LearnerProfileScreen with personal details (name, location, language), multi-select interests, preferred traditional skills, and learning goals.
+Wired profile summary and Create/Edit Learner Profile navigation into LearnerDashboardScreen and MarabuBridgeApp.
+Added unit and widget tests for LearnerProfile and LearnerProfileScreen; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 18cca4c for the Prompt 8 learner profile feature.
+
+---
+
 ## [39dd815] - 2026-12-31 12:38:26 IST
 
 - **Progression**: `a770326` --> `01e44d9` --> `39dd815`
