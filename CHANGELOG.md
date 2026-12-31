@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [98656a5] - 2026-12-31 13:11:40 IST
+
+- **Progression**: `28be314` --> `d3f7b7c` --> `98656a5`
+- **Old Commit Hash**: `28be314` (changelog commit: `d3f7b7c`)
+- **New Commit Hash**: `98656a5`
+- **Timestamp (IST)**: `2026-12-31 13:11:40 IST`
+- **Commit Message**: `feat(learning): add hands-on activities with materials and step-by-step guide`
+
+### Progression Summary
+Added LearningActivity model and curated offline activities in learning_activities_data.dart (Clay Diya, 5x5 Pulli Kolam, Kantha Bookmark).
+Created HandsOnActivitiesScreen and interactive ActivityDetailScreen with required materials checkboxes and step-by-step completion tracking.
+Wired Hands-On Activities into LearnerDashboardScreen.
+Added a widget test for activity navigation; flutter analyze/test were not run because flutter is missing from PATH.
+
+### Keylogger Report
+Newest log file: setup/keylogger/Windows/logs/2026-12-31__12-03-02.log (not read).
+Log contents were not read due to conflicting repository instructions in setup/AGENTS.md.
+Proceeded with commit 98656a5 for the Prompt 16 hands-on learning activities.
+
+---
+
 ## [28be314] - 2026-12-31 13:09:55 IST
 
 - **Progression**: `ce1cbd6` --> `4924c14` --> `28be314`
